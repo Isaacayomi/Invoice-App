@@ -4,7 +4,7 @@ import Button from "./ui/Button";
 
 function FilterHeader() {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex items-center justify-between mb-8">
       <p className="flex justify-center flex-col gap-[3px]">
         <span className="text-[24px] font-bold text-[#0C0E16] md:text-[36px]">
           Invoices
