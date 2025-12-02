@@ -1,0 +1,29 @@
+import Image from "next/image";
+import Logo from "./Logo";
+
+function Header() {
+  return (
+    <div className=" w-full mx-auto flex items-center justify-between bg-[#373B53]">
+      <Logo />
+      <div className="flex items-center gap-[24.01px] pr-[24px]">
+        <Image
+          src="/assets/icon-moon.svg"
+          width={19.99}
+          height={19.99}
+          alt="Mode icon"
+          className="lg:cursor-pointer"
+        />
+        <div className="w-px h-[72px] bg-[#494E6E]"></div>
+
+        <Image
+          src="/assets/image-avatar.jpg"
+          alt="Avatar"
+          width={32}
+          height={32}
+          className="rounded-full lg:cursor-pointer"
+        />
+      </div>
+    </div>
+  );
+}
+export default Header;
