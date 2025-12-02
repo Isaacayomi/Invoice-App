@@ -3,9 +3,9 @@ import Logo from "./Logo";
 
 function Header() {
   return (
-    <div className=" w-full mx-auto flex items-center justify-between bg-[#373B53]">
+    <div className="w-full mx-auto flex items-center justify-between bg-[#373B53] mb-[33px] lg:flex-col lg:justify-between lg:h-screen lg:mb-0">
       <Logo />
-      <div className="flex items-center gap-[24.01px] pr-[24px]">
+      <div className="flex items-center gap-[24.01px] pr-6 lg:flex-col lg:justify-center lg:items-center lg:gap-0 lg:pr-0">
         <Image
           src="/assets/icon-moon.svg"
           width={19.99}
@@ -13,7 +13,7 @@ function Header() {
           alt="Mode icon"
           className="lg:cursor-pointer"
         />
-        <div className="w-px h-[72px] bg-[#494E6E]"></div>
+        <div className="w-px h-[72px] lg:rotate-90 bg-[#494E6E]"></div>
 
         <Image
           src="/assets/image-avatar.jpg"

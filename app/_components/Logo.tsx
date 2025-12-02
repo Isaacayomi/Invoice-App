@@ -5,7 +5,8 @@ function Logo() {
   return (
     <Link
       href="/"
-      className="max-w-[72px] w-full focus:outline-none focus:border-0"
+      aria-label="Home"
+      className="focus:outline-none focus:border-0"
     >
       <Image
         src="/assets/logo.png"
@@ -13,7 +14,15 @@ function Logo() {
         height={72}
         width={72}
         quality={100}
-        className="cursor-pointer"
+        className="lg:hidden cursor-pointer"
+      />
+      <Image
+        src="/assets/logo-desktop.png"
+        alt="Logo"
+        height={103}
+        width={103}
+        quality={100}
+        className="hidden lg:block cursor-pointer"
       />
     </Link>
   );

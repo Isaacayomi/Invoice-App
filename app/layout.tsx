@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { League_Spartan } from "next/font/google";
 import "./globals.css";
 import Header from "./_components/Header";
+import FilterHeader from "./_components/FilterHeader";
 
 const leagueSpartan = League_Spartan({
   variable: "--font-league-spartan",
@@ -24,8 +25,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${leagueSpartan.variable} antialiased`}>
-        <Header />
-        {children}
+        <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen ">
+          <Header />
+
+          <main className="px-6 lg:px-12 lg:mt-[77px]  xl:px-[252px]">
+            <FilterHeader />
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );
