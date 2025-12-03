@@ -28,7 +28,7 @@ export default function RootLayout({
         <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen ">
           <Header />
 
-          <main className="px-6 lg:px-12 lg:mt-[77px]  xl:px-[252px]">
+          <main className="px-6 lg:px-12 lg:mt-[77px] xl:px-[252px] overflow-scroll">
             <FilterHeader />
             {children}
           </main>

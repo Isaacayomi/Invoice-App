@@ -3,7 +3,7 @@ import Logo from "./Logo";
 
 function Header() {
   return (
-    <div className="w-full mx-auto flex items-center justify-between bg-[#373B53] mb-[33px] lg:flex-col lg:justify-between lg:h-screen lg:mb-0">
+    <div className="w-full mx-auto flex items-center justify-between bg-[#373B53] mb-[33px] lg:flex-col lg:justify-between lg:h-screen lg:mb-0 sticky top-0">
       <Logo />
       <div className="flex items-center gap-[24.01px] pr-6 lg:flex-col lg:justify-center lg:items-center lg:gap-0 lg:pr-0">
         <Image
