@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FiChevronDown } from "react-icons/fi";
 import Button from "./ui/Button";
+import Link from "next/link";
 
 function FilterHeader() {
   return (
@@ -30,20 +31,22 @@ function FilterHeader() {
         </div>
 
         <Button>
-          <div className="rounded-full p-[11.02px] bg-white cursor-pointer">
-            <Image
-              src="/assets/icon-plus.svg"
-              alt="new icon"
-              height={10}
-              width={10}
-            />
-          </div>
-          <p className="font-bold text-[15px] text-white block md:hidden">
-            New
-          </p>
-          <p className="font-bold text-[15px] text-white hidden md:block">
-            New Invoice
-          </p>
+          <Link href="/create-invoice">
+            <div className="rounded-full p-[11.02px] bg-white cursor-pointer">
+              <Image
+                src="/assets/icon-plus.svg"
+                alt="new icon"
+                height={10}
+                width={10}
+              />
+            </div>
+            <p className="font-bold text-[15px] text-white block md:hidden">
+              New
+            </p>
+            <p className="font-bold text-[15px] text-white hidden md:block">
+              New Invoice
+            </p>
+          </Link>
         </Button>
       </div>
     </div>

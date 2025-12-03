@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 type InvoiceCardProp = {
   children: React.ReactNode;
@@ -8,7 +9,10 @@ function InvoiceCard({ children }: InvoiceCardProp) {
   return (
     <div>
       {/* Mobile invoice card */}
-      <div className="mb-4 pb-[22px] px-6 bg-white rounded-xl md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]">
+      <Link
+        href="/view-invoice"
+        className="mb-4 pb-[22px] px-6 bg-white rounded-xl md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]"
+      >
         <p className="flex items-center justify-between pb-6 pt-[25px]">
           <span className="text-[15px] text-[#0C0E16] font-bold">
             <span className="text-[#858BB2] text-[15px] italic tracking-[-0.25px] pr-0.5">
@@ -31,10 +35,13 @@ function InvoiceCard({ children }: InvoiceCardProp) {
 
           {children}
         </div>
-      </div>
+      </Link>
 
       {/* Desktop invoice card */}
-      <div className="hidden md:flex items-center justify-evenly mb-4 py-4 px-6 rounded-2xl bg-white cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:scale-102 transition-all duration-100 hover:border border-[#7C5DFA]">
+      <Link
+        href="/view-invoice"
+        className="hidden md:flex items-center justify-evenly mb-4 py-4 px-6 rounded-2xl bg-white cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:scale-102 transition-all duration-100 hover:border border-[#7C5DFA]"
+      >
         <p className="text-[15px] text-[#0C0E16] font-bold pr-7">
           <span className="text-[#858BB2] text-[15px] italic tracking-[-0.25px] pr-0.5">
             #
@@ -59,7 +66,7 @@ function InvoiceCard({ children }: InvoiceCardProp) {
             height={8}
           />
         </div>
-      </div>
+      </Link>
     </div>
   );
 }
