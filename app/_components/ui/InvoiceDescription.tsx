@@ -51,7 +51,7 @@ function InvoiceDescription() {
                 <span className="text-[#7E88C3] font-medium text-[13px]">
                   Bill To
                 </span>
-                <span className="font-bold text-[15px] text-[#0C0E16]">
+                <span className="font-bold text-[15px] text-[#0C0E16] md:pb-[7px]">
                   Alex Grim
                 </span>
               </p>

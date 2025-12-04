@@ -5,9 +5,11 @@ import { FiChevronDown } from "react-icons/fi";
 import Button from "./ui/Button";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 function FilterHeader() {
   const pathName = usePathname();
+  const router = useRouter();
 
   console.log(pathName);
   return (
@@ -62,19 +64,20 @@ function FilterHeader() {
         </>
       ) : (
         <>
-          <Link href="/">
-            <div className="flex items-center gap-[23.66px] mb-[31px] md:cursor-pointer">
-              <Image
-                src="/assets/icon-arrow-left.svg"
-                alt="Arrow back"
-                width={8.46}
-                height={4.23}
-              />
-              <span className="font-bold text-[15px] tracking-[-0.25px]">
-                Go Back
-              </span>
-            </div>
-          </Link>
+          <div
+            className="flex items-center gap-[23.66px] mb-[31px] md:cursor-pointer"
+            onClick={() => router.back()}
+          >
+            <Image
+              src="/assets/icon-arrow-left.svg"
+              alt="Arrow back"
+              width={8.46}
+              height={4.23}
+            />
+            <span className="font-bold text-[15px] tracking-[-0.25px]">
+              Go Back
+            </span>
+          </div>
         </>
       )}
     </>
