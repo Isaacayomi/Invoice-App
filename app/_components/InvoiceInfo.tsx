@@ -9,7 +9,7 @@ function InvoiceInfo() {
       <div className="hidden md:block">
         <ActionsBar />
       </div>
-      <div className="px-[24px] bg-white py-[25px] rounded-lg mb-[56px]">
+      <div className="px-6 bg-white py-[25px] rounded-lg mb-14">
         <InvoiceDescription />
         <InvoiceTotal />
       </div>

@@ -53,9 +53,7 @@ function InvoiceCard({ children }: InvoiceCardProp) {
         <p className="text-[#858BB2] font-medium text-[13px] tracking-[-0.1px] pr-[82px]">
           Jensen Huang
         </p>
-        <p className="text-[#0C0E16] text-[15px] font-bold pr-[40px]">
-          £ 1,800.90
-        </p>
+        <p className="text-[#0C0E16] text-[15px] font-bold pr-10">£ 1,800.90</p>
         {children}
         <div>
           <Image

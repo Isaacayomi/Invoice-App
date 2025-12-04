@@ -2,7 +2,7 @@ import Button from "./Button";
 
 function Actions() {
   return (
-    <div className="flex items-center justify-center gap-[8px]">
+    <div className="flex items-center justify-center gap-2">
       <Button
         backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
         padding="py-[18px] px-[27px]"
