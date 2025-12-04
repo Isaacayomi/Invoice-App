@@ -40,7 +40,7 @@ function FilterHeader() {
               </div>
 
               <Link href="/create-invoice">
-                <Button>
+                <Button backgroundColor="bg-[#7C5DFA] hover:bg-[#9277FF]">
                   <div className="rounded-full p-[11.02px] bg-white cursor-pointer">
                     <Image
                       src="/assets/icon-plus.svg"

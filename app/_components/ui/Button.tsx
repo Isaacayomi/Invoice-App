@@ -1,10 +1,15 @@
 type ButtonProp = {
   children: React.ReactNode;
+  backgroundColor: string;
+  padding?: string;
+  text?: string;
 };
 
-function Button({ children }: ButtonProp) {
+function Button({ children, backgroundColor, padding, text }: ButtonProp) {
   return (
-    <button className="bg-[#7C5DFA] transition-all duration-75 hover:bg-[#9277FF] lg:hover:cursor-pointer flex items-center pl-1.5 pr-[15px] py-1.5 rounded-full  justify-center gap-2 md:pr-[17px] md:pl-2 focus:outline-amber-50">
+    <button
+      className={`transition-all duration-75  lg:hover:cursor-pointer flex items-center pl-1.5 pr-[15px] py-1.5 rounded-full  justify-center gap-2 md:pr-[17px] md:pl-2 focus:outline-amber-50 ${backgroundColor} ${padding} ${text}`}
+    >
       {children}
     </button>
   );
