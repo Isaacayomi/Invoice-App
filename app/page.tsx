@@ -5,11 +5,9 @@ import Pending from "./_components/ui/Pending";
 
 export default function Page() {
   // return <IllustrationEmpty />;
+
   return (
     <div>
-      <InvoiceCard>
-        <Paid />
-      </InvoiceCard>
       <InvoiceCard>
         <Pending />
       </InvoiceCard>
