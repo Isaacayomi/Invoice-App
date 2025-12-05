@@ -17,8 +17,8 @@ function ItemList() {
           className="pb-[25px]"
         />
 
-        <div className="flex items-center gap-[16px]">
-          <div className="w-[64px]">
+        <div className="flex items-center gap-4">
+          <div className="w-16">
             <Input label="Qty." type="text" placeholder="1" />
           </div>
           <div className="w-[100px]">
@@ -44,17 +44,12 @@ function ItemList() {
       </div>
 
       {/* Tablet / Desktop inputs */}
-      <div className="hidden md:flex items-center gap-[16px] pb-[29px]">
+      <div className="hidden md:flex items-center gap-4 pb-[29px]">
         <div className="w-[214px]">
           <Input label="Item Name" type="text" placeholder="Banner Design" />
         </div>
         <div className="md:w-[60px]">
-          <Input
-            label="Qty."
-            type="number"
-            placeholder="1"
-            // className="px-2 py-[10px]"
-          />
+          <Input label="Qty." type="number" placeholder="1" />
         </div>
         <div className="w-[100px]">
           <Input label="Price" type="number" placeholder="156.00" />
@@ -73,7 +68,7 @@ function ItemList() {
           alt="Delete icon"
           width={12.44}
           height={16}
-          className="cursor-pointer ml-[-1rem]"
+          className="cursor-pointer -ml-4"
         />
       </div>
 

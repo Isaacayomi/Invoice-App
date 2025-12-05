@@ -7,13 +7,13 @@ function InvoiceCreation() {
   return (
     <>
       <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-[72px] md:pt-[72px] lg:pt-0 lg:left-25 scrollbar-y">
-        <div className="bg-white w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-[56px]">
+        <div className="bg-white w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14">
           <div className="pb-[41px] ">
             {/* Bill From */}
             <p className="font-bold text-[24px] text-[#0C0E16] pb-[22px]">
               Edit <span className="text-[#7E88C3]">#</span>XM9141
             </p>
-            <p className="font-bold text-[15px] text-[#7C5DFA] pb-[24px] tracking-[-0.25px]">
+            <p className="font-bold text-[15px] text-[#7C5DFA] pb-6 tracking-[-0.25px]">
               Bill From
             </p>
 
@@ -51,7 +51,7 @@ function InvoiceCreation() {
 
           <div className="pb-[41px]">
             {/* Bill To */}
-            <p className="font-bold text-[15px] text-[#7C5DFA] pb-[24px] tracking-[-0.25px]">
+            <p className="font-bold text-[15px] text-[#7C5DFA] pb-6 tracking-[-0.25px]">
               Bill To
             </p>
 
@@ -98,11 +98,11 @@ function InvoiceCreation() {
           </div>
 
           <div>
-            <div className="md:flex items-center gap-[24px]">
-              <div className="md:w-[240px]">
+            <div className="md:flex items-center gap-6">
+              <div className="md:w-60">
                 <Calendar28 />
               </div>
-              <div className="md:w-[240px]">
+              <div className="md:w-60">
                 <label className="flex flex-col  pb-[25px]">
                   <span className="text-[13px] font-medium text-[#7E88C3] mb-2">
                     Payment Terms
@@ -111,7 +111,7 @@ function InvoiceCreation() {
                   <select
                     name="payTerms"
                     id="payTerms"
-                    className="h-[48px] px-4 rounded-lg border border-[#7E88C3]  outline-[#7E88C3] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA] text-[15px] font-bold text-[#7E88C3] cursor-pointer"
+                    className="h-12 px-4 rounded-lg border border-[#7E88C3]  outline-[#7E88C3] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA] text-[15px] font-bold text-[#7E88C3] cursor-pointer"
                   >
                     <option value="1">Net 1 Day</option>
                     <option value="7">Net 7 Days</option>
@@ -136,7 +136,7 @@ function InvoiceCreation() {
           </div>
 
           {/* Invoice Creation Action */}
-          <div className="flex items-center justify-end gap-[8px] pt-[30px] pb-[22px]">
+          <div className="flex items-center justify-end gap-2 pt-[30px] pb-[22px]">
             <Button
               backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
               padding="py-[18px] px-[27px]"
