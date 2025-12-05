@@ -25,7 +25,7 @@
 /* styles/globals.css or a CSS module */
 .scrollbar-y {
   scrollbar-width: thin; /* Firefox */
-  scrollbar-color: #7c5dfa #f9fafe; /* Firefox: thumb and track */
+  scrollbar-color: #dfe3fa white; /* Firefox: thumb and track */
 
   /* Webkit (Chrome, Safari) */
   &::-webkit-scrollbar {
@@ -33,12 +33,12 @@
   }
 
   &::-webkit-scrollbar-track {
-    background: #f9fafe;
+    background: white;
     border-radius: 10px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: #7e88c3;
+    background-color: white;
     border-radius: 10px;
   }
 }

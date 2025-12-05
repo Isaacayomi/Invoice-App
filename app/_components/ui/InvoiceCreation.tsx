@@ -1,9 +1,19 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import Button from "./Button";
 import { Calendar28 } from "./CustomDateInput";
 import Input from "./Input";
 import ItemList from "./ItemList";
 
 function InvoiceCreation() {
+  let mode = "Edit";
+  const pathName = usePathname();
+
+  if (pathName === "/") {
+    mode = "New Invoice";
+  }
+
   return (
     <>
       <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-[72px] md:pt-[72px] lg:pt-0 lg:left-25 scrollbar-y">
@@ -11,7 +21,15 @@ function InvoiceCreation() {
           <div className="pb-[41px] ">
             {/* Bill From */}
             <p className="font-bold text-[24px] text-[#0C0E16] pb-[22px]">
-              Edit <span className="text-[#7E88C3]">#</span>XM9141
+              {mode}
+              {mode === "New Invoice" ? (
+                ""
+              ) : (
+                <>
+                  <span className="text-[#7E88C3]"> #</span>
+                  <span>XM9141</span>
+                </>
+              )}
             </p>
             <p className="font-bold text-[15px] text-[#7C5DFA] pb-6 tracking-[-0.25px]">
               Bill From
@@ -136,22 +154,52 @@ function InvoiceCreation() {
           </div>
 
           {/* Invoice Creation Action */}
-          <div className="flex items-center justify-end gap-2 pt-[30px] pb-[22px]">
-            <Button
-              backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
-              padding="py-[18px] px-[27px]"
-              text="font-bold text-[15px] text-[#7E88C3] w-[96px] text-center cursor-pointer"
-            >
-              Cancel
-            </Button>
-            <Button
-              backgroundColor="bg-[#7C5DFA] hover:bg-[#7c5dfa5e]"
-              padding="py-[18px] px-[27px]"
-              text="font-bold text-[15px] text-white w-[138px] text-center cursor-pointer"
-            >
-              Save Changes
-            </Button>
-          </div>
+          {mode === "Edit" ? (
+            <div className="flex items-center justify-end gap-2 pt-[30px] pb-[22px]">
+              <Button
+                backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
+                padding="py-[18px] px-[27px]"
+                text="font-bold text-[15px] text-[#7E88C3] w-[96px] text-center cursor-pointer"
+              >
+                Cancel
+              </Button>
+              <Button
+                backgroundColor="bg-[#7C5DFA] hover:bg-[#7c5dfa5e]"
+                padding="py-[18px] px-[27px]"
+                text="font-bold text-[15px] text-white w-[138px] text-center cursor-pointer"
+              >
+                Save Changes
+              </Button>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between">
+              <div>
+                <Button
+                  backgroundColor="bg-[#F9FAFE]"
+                  padding="py-[18px] px-[25px] "
+                  text="font-bold text-[15px] text-[#7E88C3]"
+                >
+                  Discard
+                </Button>
+              </div>
+              <div className="flex items-center  gap-2">
+                <Button
+                  backgroundColor="bg-[#373B53]"
+                  padding="py-[18px] px-[25px] "
+                  text="font-bold text-[15px] text-[#888EB0] w-[133px]"
+                >
+                  Save as Draft
+                </Button>
+                <Button
+                  backgroundColor="bg-[#7C5DFA]"
+                  padding="py-[18px] px-[25px]"
+                  text="font-bold text-[15px] text-white w-[128px]"
+                >
+                  Save & Send
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </>

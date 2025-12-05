@@ -1,4 +1,6 @@
+import { AlertDialog, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Button from "./Button";
+import { AlertDialogDemo } from "./DeleteModal";
 
 function Actions() {
   return (
@@ -10,13 +12,7 @@ function Actions() {
       >
         Edit
       </Button>
-      <Button
-        backgroundColor="bg-[#EC5757] hover:bg-[#EC5757]/50"
-        padding="py-[18px] px-[27px]"
-        text="font-bold text-[15px] text-white w-[89px] text-center cursor-pointer"
-      >
-        Delete
-      </Button>
+      <AlertDialogDemo />
       <Button
         backgroundColor="bg-[#7C5DFA] hover:bg-[#7c5dfa5e]"
         padding="py-[18px] px-[27px]"
