@@ -40,7 +40,7 @@ function ItemList() {
         />
       </div>
 
-      <button className="flex items-center justify-center gap-2 bg-[#F9FAFE] rounded-lg max-w-[327px] w-full mx-auto text-center font-bold text-[15px] text-[#7E88C3] py-[18px]">
+      <button className="flex items-center justify-center gap-2 bg-[#F9FAFE] rounded-lg max-w-[327px] w-full mx-auto text-center font-bold text-[15px] text-[#7E88C3] py-[18px] md:max-w-[504px]">
         <span>+</span>
         <span>Add New Item</span>
       </button>
