@@ -6,7 +6,7 @@ import ItemList from "./ItemList";
 function InvoiceCreation() {
   return (
     <>
-      <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-[72px] md:pt-[72px] lg:pt-0 lg:left-25 ">
+      <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-[72px] md:pt-[72px] lg:pt-0 lg:left-25 scrollbar-y">
         <div className="bg-white w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-[56px]">
           <div className="pb-[41px] ">
             {/* Bill From */}

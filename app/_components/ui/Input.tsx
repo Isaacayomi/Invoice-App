@@ -28,7 +28,7 @@ function Input({
         // type="text"
         disabled={disabled}
         placeholder={placeholder}
-        className={`${className}   rounded-md font-bold text-[15px] leading-[15px] tracking-[-0.25px] text-[#0C0E16] border border-[#DFE3FA] outine-[#DFE3FA] px-[20px] py-[18px] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA]`}
+        className={`${className}   rounded-md font-bold text-[15px] leading-[15px] tracking-[-0.25px] text-[#0C0E16] border border-[#DFE3FA] outine-[#DFE3FA] pl-[10px] pr-[10px] py-[18px] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA]`}
       />
     </div>
   );
