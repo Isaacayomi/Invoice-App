@@ -25,7 +25,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${leagueSpartan.variable} antialiased`}>
-        <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen ">
+        <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen z-99">
           <Header />
 
           <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-scroll">
