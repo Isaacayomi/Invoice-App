@@ -9,8 +9,8 @@ export default function Page() {
   return (
     <>
       <div>
-        <IllustrationEmpty />
-        {/* <InvoiceCard>
+        {/* <IllustrationEmpty /> */}
+        <InvoiceCard>
           <Pending />
         </InvoiceCard>
 
@@ -20,7 +20,7 @@ export default function Page() {
 
         <InvoiceCard>
           <Draft />
-        </InvoiceCard> */}
+        </InvoiceCard>
       </div>
       <InvoiceCreation />
     </>

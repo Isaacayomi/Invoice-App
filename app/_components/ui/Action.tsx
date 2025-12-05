@@ -1,10 +1,15 @@
+"use client";
+
+import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import Button from "./Button";
 import { AlertDialogDemo } from "./DeleteModal";
 
 function Actions() {
+  const { setOpen } = useInvoiceContext();
   return (
     <div className="flex items-center justify-center gap-2">
       <Button
+        onClick={() => setOpen((open) => !open)}
         backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
         padding="py-[18px] px-[27px]"
         text="font-bold text-[15px] text-[#7E88C3] w-[89px] text-center cursor-pointer"

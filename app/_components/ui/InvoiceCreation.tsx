@@ -24,20 +24,27 @@ function InvoiceCreation() {
           <div className="bg-white w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14">
             <div className="pb-[41px] ">
               {/* Bill From */}
-              <p className="font-bold text-[24px] text-[#0C0E16] pb-[22px] flex items-center justify-between">
-                <span>{mode}</span>
-                <span className="cursor-pointer" onClick={() => setOpen(false)}>
-                  X
-                </span>
-                {mode === "New Invoice" ? (
-                  ""
-                ) : (
-                  <>
-                    <span className="text-[#7E88C3]"> #</span>
-                    <span>XM9141</span>
-                  </>
-                )}
-              </p>
+              <div className="flex items-center justify-between pb-[22px]">
+                <p className="font-bold text-[24px] text-[#0C0E16]">
+                  {mode}
+
+                  {mode === "New Invoice" ? (
+                    ""
+                  ) : (
+                    <>
+                      <span className="text-[#7E88C3]"> #</span>
+                      <span>XM9141</span>
+                    </>
+                  )}
+                </p>
+
+                <button
+                  onClick={() => setOpen(false)}
+                  className="cursor-pointer text-[#7E88C3] hover:text-[#0C0E16] font-bold text-2xl"
+                >
+                  ×
+                </button>
+              </div>
               <p className="font-bold text-[15px] text-[#7C5DFA] pb-6 tracking-[-0.25px]">
                 Bill From
               </p>
@@ -164,7 +171,7 @@ function InvoiceCreation() {
             {mode === "Edit" ? (
               <div className="flex items-center justify-end gap-2 pt-[30px] pb-[22px]">
                 <Button
-                  onClick={() => setOpen(false)}
+                  onClick={() => setOpen((open) => !open)}
                   backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
                   padding="py-[18px] px-[27px]"
                   text="font-bold text-[15px] text-[#7E88C3] w-[96px] text-center cursor-pointer"
