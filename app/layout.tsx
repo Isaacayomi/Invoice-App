@@ -3,6 +3,7 @@ import { League_Spartan } from "next/font/google";
 import "./globals.css";
 import Header from "./_components/Header";
 import FilterHeader from "./_components/FilterHeader";
+import { InvoiceProvider } from "./context/InvoiceContext";
 
 const leagueSpartan = League_Spartan({
   variable: "--font-league-spartan",
@@ -26,15 +27,17 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${leagueSpartan.variable} antialiased`}>
         <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen z-99">
-          <Header />
+          <InvoiceProvider>
+            <Header />
 
-          <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-scroll">
-            <div className="md:max-w-[730px] md:mx-auto w-full">
-              <FilterHeader />
+            <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-scroll">
+              <div className="md:max-w-[730px] md:mx-auto w-full">
+                <FilterHeader />
 
-              {children}
-            </div>
-          </main>
+                {children}
+              </div>
+            </main>
+          </InvoiceProvider>
         </div>
       </body>
     </html>

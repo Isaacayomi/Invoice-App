@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { FiChevronDown } from "react-icons/fi";
 import Button from "./ui/Button";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
+import { useInvoiceContext } from "../context/useInvoiceContext";
 
 function FilterHeader() {
   const pathName = usePathname();
   const router = useRouter();
+  const { setOpen } = useInvoiceContext();
 
   console.log(pathName);
   return (
@@ -41,7 +42,7 @@ function FilterHeader() {
                 <FiChevronDown className="text-[#7C5DFA] text-2xl " />
               </div>
 
-              <Link href="/create-invoice">
+              <div onClick={() => setOpen((open) => !open)}>
                 <Button backgroundColor="bg-[#7C5DFA] hover:bg-[#9277FF]">
                   <div className="rounded-full p-[11.02px] bg-white cursor-pointer">
                     <Image
@@ -58,7 +59,7 @@ function FilterHeader() {
                     New Invoice
                   </p>
                 </Button>
-              </Link>
+              </div>
             </div>
           </div>
         </>
