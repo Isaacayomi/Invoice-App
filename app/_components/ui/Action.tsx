@@ -1,4 +1,3 @@
-import { AlertDialog, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import Button from "./Button";
 import { AlertDialogDemo } from "./DeleteModal";
 

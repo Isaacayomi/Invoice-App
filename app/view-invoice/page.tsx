@@ -11,7 +11,7 @@ export default function ViewInvoice() {
       <InvoiceInfo />
 
       {/* Modal container */}
-      {/* <InvoiceCreation /> */}
+      <InvoiceCreation />
     </>
   );
 }

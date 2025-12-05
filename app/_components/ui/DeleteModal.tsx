@@ -26,7 +26,7 @@ export function AlertDialogDemo() {
 
       <AlertDialogContent
         className=" max-w-[400px] w-full mx-auto md:w-[480px]
-          px-[48px] pt-[51px] pb-12
+          px-12 pt-[51px] pb-12
           max-md:px-6 max-md:pt-6 max-md:pb-6
         "
       >
