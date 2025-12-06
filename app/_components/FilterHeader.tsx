@@ -12,6 +12,8 @@ function FilterHeader() {
   const router = useRouter();
   const { setOpen, toggleTheme } = useInvoiceContext();
   console.log(pathName);
+  const { invoices } = useInvoiceContext();
+  const totalInvoice = invoices.length;
 
   return (
     <div className={`${toggleTheme ? "dark" : ""}`}>
@@ -22,11 +24,11 @@ function FilterHeader() {
               Invoices
             </span>
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] md:hidden">
-              7 invoices
+              {totalInvoice} invoices
             </span>
 
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] hidden md:block">
-              There are 7 total invoices
+              There are {totalInvoice} total invoices
             </span>
           </p>
 
