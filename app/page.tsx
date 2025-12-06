@@ -13,35 +13,6 @@ export default function Page() {
         <InvoiceCard>
           <Pending />
         </InvoiceCard>
-
-        <InvoiceCard>
-          <Paid />
-        </InvoiceCard>
-
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
-        <InvoiceCard>
-          <Draft />
-        </InvoiceCard>
       </div>
       <InvoiceCreation />
     </>
