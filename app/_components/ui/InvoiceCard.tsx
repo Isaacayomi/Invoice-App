@@ -9,11 +9,11 @@ function InvoiceCard({ children }: InvoiceCardProp) {
   return (
     <div>
       {/* Mobile invoice card */}
-      <div className="mb-4 pb-[22px] px-6 bg-white rounded-xl md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]">
+      <div className="mb-4 pb-[22px] px-6 bg-white dark:bg-[#1E2139] rounded-xl dark:text-[#DFE3FA] md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]">
         <Link href="/view-invoice">
-          <p className="flex items-center justify-between pb-6 pt-[25px]">
-            <span className="text-[15px] text-[#0C0E16] font-bold">
-              <span className="text-[#858BB2] text-[15px] italic tracking-[-0.25px] pr-0.5">
+          <p className="flex items-center dark:text-[#DFE3FA] justify-between pb-6 pt-[25px]">
+            <span className="text-[15px] text-[#0C0E16] dark:text-[#DFE3FA] font-bold">
+              <span className="text-[#858BB2]  text-[15px] italic tracking-[-0.25px] pr-0.5">
                 #
               </span>
               RT3080
@@ -23,12 +23,14 @@ function InvoiceCard({ children }: InvoiceCardProp) {
             </span>
           </p>
 
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between dark:text-[#DFE3FA]">
             <div className="flex gap-[9px] flex-col justify-between">
-              <p className="font-medium text-[#858BB2] tracking-[-0.1px] text-[13px]">
+              <p className="font-medium text-[#858BB2] dark:text-[#DFE3FA] tracking-[-0.1px] text-[13px]">
                 Due 19 Aug 2021
               </p>
-              <p className="text-[#0C0E16] text-[15px] font-bold">£ 1,800.90</p>
+              <p className="text-[#0C0E16] dark:text-[#DFE3FA] text-[15px] font-bold">
+                £ 1,800.90
+              </p>
             </div>
 
             {children}
@@ -39,21 +41,23 @@ function InvoiceCard({ children }: InvoiceCardProp) {
       {/* Desktop invoice card */}
       <Link
         href="/view-invoice"
-        className="hidden md:flex items-center justify-evenly mb-4 py-4 px-6 rounded-2xl bg-white cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:scale-102 transition-all duration-100 hover:border border-[#7C5DFA]"
+        className="hidden md:flex items-center justify-evenly  mb-4 py-4 px-6 rounded-2xl bg-white dark:text-[#DFE3FA] dark:bg-[#1E2139] cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:scale-102 transition-all duration-100 hover:border border-[#7C5DFA]"
       >
-        <p className="text-[15px] text-[#0C0E16] font-bold pr-7">
+        <p className="text-[15px] text-[#0C0E16] dark:text-[#DFE3FA] font-bold pr-7">
           <span className="text-[#858BB2] text-[15px] italic tracking-[-0.25px] pr-0.5">
             #
           </span>
           RT3080
         </p>
-        <p className="font-medium text-[#858BB2] tracking-[-0.1px] text-[13px] pr-[51px]">
+        <p className="font-medium text-[#858BB2] dark:text-[#DFE3FA] tracking-[-0.1px] text-[13px] pr-[51px]">
           Due 19 Aug 2021
         </p>
-        <p className="text-[#858BB2] font-medium text-[13px] tracking-[-0.1px] pr-[82px]">
+        <p className="text-[#858BB2] dark:text-[#DFE3FA] font-medium text-[13px] tracking-[-0.1px] pr-[82px]">
           Jensen Huang
         </p>
-        <p className="text-[#0C0E16] text-[15px] font-bold pr-10">£ 1,800.90</p>
+        <p className="text-[#0C0E16] dark:text-[#DFE3FA] text-[15px] font-bold pr-10">
+          £ 1,800.90
+        </p>
         {children}
         <div>
           <Image

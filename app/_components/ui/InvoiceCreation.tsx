@@ -21,7 +21,7 @@ function InvoiceCreation() {
     <>
       {open && (
         <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-[72px] md:pt-[72px] lg:pt-0 lg:left-25 scrollbar-y">
-          <div className="bg-white w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14">
+          <div className="bg-white dark:bg-[#141625] w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14">
             <div className="pb-[41px] ">
               {/* Bill From */}
               <div className="flex items-center justify-between pb-[22px]">
