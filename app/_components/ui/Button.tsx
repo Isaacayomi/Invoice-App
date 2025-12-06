@@ -16,7 +16,7 @@ function Button({
   return (
     <button
       onClick={onClick}
-      className={`transition-all duration-75  lg:hover:cursor-pointer flex items-center px-1.5 pr-[15px] py-1.5 rounded-full  justify-center gap-2 md:pr-[17px] md:pl-2 focus:outline-amber-50 ${backgroundColor} ${padding} ${text}`}
+      className={`transition-all duration-75  lg:hover:cursor-pointer flex items-center px-1.5 py-1.5 rounded-full  justify-center gap-2 md:pr-[17px] md:pl-2 focus:outline-amber-50 ${backgroundColor} ${padding} ${text}`}
     >
       {children}
     </button>

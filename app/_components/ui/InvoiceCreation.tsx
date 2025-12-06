@@ -200,14 +200,14 @@ function InvoiceCreation() {
                 </div>
                 <div className="flex items-center  gap-2">
                   <Button
-                    backgroundColor="bg-[#373B53]"
+                    backgroundColor="bg-[#373B53] hover:bg-[#373B53]/50"
                     padding="py-[18px] px-[25px] "
-                    text="font-bold text-[15px] text-[#888EB0] w-[133px]"
+                    text="font-bold text-[15px] text-center text-[#888EB0] w-[133px]"
                   >
                     Save as Draft
                   </Button>
                   <Button
-                    backgroundColor="bg-[#7C5DFA]"
+                    backgroundColor="bg-[#7C5DFA] hover:bg-[#7C5DFA]/50"
                     padding="py-[18px] px-[25px]"
                     text="font-bold text-[15px] text-white w-[128px]"
                   >
