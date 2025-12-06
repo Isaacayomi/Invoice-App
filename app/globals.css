@@ -29,7 +29,7 @@
 
 /* Chrome, Edge, Safari */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 4px; /* thin scrollbar */
 }
 
 ::-webkit-scrollbar-track {
@@ -37,14 +37,14 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #7c5dfa;
+  background: white;
   border-radius: 10px;
 }
 
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #7c5dfa transparent;
+  scrollbar-color: white transparent; /* thumb | track */
 }
 
 body {

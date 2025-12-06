@@ -11,7 +11,7 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
     if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
       setToggleTheme(true);
     }
-  }, []);
+  }, [setToggleTheme]);
 
   useEffect(() => {
     if (toggleTheme) {

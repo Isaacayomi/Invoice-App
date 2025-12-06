@@ -1,5 +1,5 @@
 import Draft from "./_components/ui/Draft";
-import IllustrationEmpty from "./_components/ui/IllustrationEmpty";
+// import IllustrationEmpty from "./_components/ui/IllustrationEmpty";
 import InvoiceCard from "./_components/ui/InvoiceCard";
 import InvoiceCreation from "./_components/ui/InvoiceCreation";
 import Paid from "./_components/ui/Paid";
