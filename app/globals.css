@@ -4,13 +4,13 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f8f8fb;
+  --background: #dfe3fa;
   --foreground: #0c0e16;
 }
 
 .dark {
   --background: #0c0e16;
-  --foreground: #f8f8fb;
+  --foreground: #dfe3fa;
 }
 
 @theme inline {
@@ -23,7 +23,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0c0e16;
-    --foreground: #f8f8fb;
+    --foreground: #dfe3fa;
   }
 }
 

@@ -1,7 +1,7 @@
 function InvoiceDescription() {
   return (
     <>
-      <div className="md:flex md:justify-between md:items-center md:px-8">
+      <div className="md:flex md:justify-between md:items-center md:px-8 ">
         <p className="flex flex-col pb-[30px] ">
           <span className="font-bold text-[15px] text-[#0C0E16]">
             <span className="text-[#7E88C3]">#</span>XM9141

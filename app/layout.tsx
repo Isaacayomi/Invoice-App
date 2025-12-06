@@ -27,7 +27,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${leagueSpartan.variable} antialiased`}>
-        <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen z-99">
+        <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen z-99 bg-[#F8F8FB] dark:bg-[#0c0e16]">
           <InvoiceProvider>
             <ThemeProvider>
               <Header />
