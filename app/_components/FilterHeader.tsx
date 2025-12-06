@@ -11,7 +11,6 @@ function FilterHeader() {
   const pathName = usePathname();
   const router = useRouter();
   const { setOpen, toggleTheme } = useInvoiceContext();
-  console.log(pathName);
   const { invoices } = useInvoiceContext();
   const totalInvoice = invoices.length;
 
