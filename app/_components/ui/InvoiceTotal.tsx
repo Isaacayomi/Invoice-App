@@ -41,10 +41,10 @@ function InvoiceTotal() {
 
             <tr>
               <td className="pb-6">Logo Design</td>
-              <td className="text-right pb-6 text-[#7E88C3] text-[#7E88C3] dark:text-white font-bold text-[15px]">
+              <td className="text-right pb-6  text-[#7E88C3] dark:text-white font-bold text-[15px]">
                 1
               </td>
-              <td className="text-right pb-6 text-[#7E88C3] text-[#7E88C3] dark:text-white font-bold">
+              <td className="text-right pb-6 text-[#7E88C3] dark:text-white font-bold">
                 £ 310.00
               </td>
               <td className="text-right pb-6 ">£ 310.00</td>

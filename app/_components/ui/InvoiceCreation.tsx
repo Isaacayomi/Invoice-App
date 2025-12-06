@@ -136,7 +136,7 @@ function InvoiceCreation() {
                 </div>
                 <div className="md:w-60">
                   <label className="flex flex-col  pb-[25px]">
-                    <span className="text-[13px] font-medium text-[#7E88C3] mb-2">
+                    <span className="text-[13px] font-medium text-[#7E88C3] dark:text-[#DFE3FA] mb-2">
                       Payment Terms
                     </span>
 
