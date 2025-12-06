@@ -1,19 +1,12 @@
-import Draft from "./_components/ui/Draft";
 // import IllustrationEmpty from "./_components/ui/IllustrationEmpty";
-import InvoiceCard from "./_components/ui/InvoiceCard";
 import InvoiceCreation from "./_components/ui/InvoiceCreation";
-import Paid from "./_components/ui/Paid";
-import Pending from "./_components/ui/Pending";
+import InvoiceLabel from "./_components/ui/InvoiceLabel";
 
 export default function Page() {
   return (
     <>
-      <div>
-        {/* <IllustrationEmpty /> */}
-        <InvoiceCard>
-          <Pending />
-        </InvoiceCard>
-      </div>
+      <InvoiceLabel />
+
       <InvoiceCreation />
     </>
   );

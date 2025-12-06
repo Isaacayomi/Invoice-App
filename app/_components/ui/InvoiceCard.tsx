@@ -10,6 +10,12 @@ type InvoiceCardProp = {
 
 function InvoiceCard({ children }: InvoiceCardProp) {
   const { invoices } = useInvoiceContext();
+  // const formattedTotal = total
+  //   .toFixed(2)
+  //   .split(".")
+  //   .map((part, index) => (index === 0 ? part.padStart(4, "0") : part))
+  //   .join(".");
+
   return (
     <>
       {invoices.map(({ id, paymentDue, clientName, total }) => (
@@ -36,7 +42,14 @@ function InvoiceCard({ children }: InvoiceCardProp) {
                     Due {paymentDue}
                   </p>
                   <p className="text-[#0C0E16] dark:text-[#DFE3FA] text-[15px] font-bold">
-                    £ {total.toFixed(2)}
+                    £{" "}
+                    {total
+                      .toFixed(2)
+                      .split(".")
+                      .map((part, index) =>
+                        index === 0 ? part.padStart(4, "0") : part
+                      )
+                      .join(".")}
                   </p>
                 </div>
 
@@ -63,7 +76,14 @@ function InvoiceCard({ children }: InvoiceCardProp) {
               {clientName}
             </p>
             <p className="text-[#0C0E16] dark:text-[#DFE3FA] text-[15px] font-bold pr-10">
-              £ {total}
+              £{" "}
+              {total
+                .toFixed(2)
+                .split(".")
+                .map((part, index) =>
+                  index === 0 ? part.padStart(4, "0") : part
+                )
+                .join(".")}
             </p>
             {children}
             <div>
