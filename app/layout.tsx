@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "./_components/Header";
 import FilterHeader from "./_components/FilterHeader";
 import { InvoiceProvider } from "./context/InvoiceContext";
+import ThemeProvider from "./ThemeProvider";
 
 const leagueSpartan = League_Spartan({
   variable: "--font-league-spartan",
@@ -28,15 +29,17 @@ export default function RootLayout({
       <body className={`${leagueSpartan.variable} antialiased`}>
         <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen z-99">
           <InvoiceProvider>
-            <Header />
+            <ThemeProvider>
+              <Header />
 
-            <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-scroll">
-              <div className="md:max-w-[730px] md:mx-auto w-full">
-                <FilterHeader />
+              <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-scroll">
+                <div className="md:max-w-[730px] md:mx-auto w-full">
+                  <FilterHeader />
 
-                {children}
-              </div>
-            </main>
+                  {children}
+                </div>
+              </main>
+            </ThemeProvider>
           </InvoiceProvider>
         </div>
       </body>

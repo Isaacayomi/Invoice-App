@@ -8,7 +8,7 @@ function Header() {
   const { toggleTheme, setToggleTheme } = useInvoiceContext();
 
   return (
-    <div className="w-full mx-auto flex items-center justify-between bg-[#373B53] mb-[33px] lg:flex-col lg:justify-between lg:h-screen lg:mb-0 sticky top-0">
+    <div className="w-full mx-auto flex items-center justify-between bg-[#373B53] dark:bg-[#1E2139] mb-[33px] lg:flex-col lg:justify-between lg:h-screen lg:mb-0 sticky top-0">
       <Logo />
       <div
         onClick={() => setToggleTheme((theme) => !theme)}
