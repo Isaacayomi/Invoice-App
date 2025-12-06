@@ -27,25 +27,24 @@
   }
 }
 
-/* styles/globals.css or a CSS module */
-.scrollbar-y {
-  scrollbar-width: thin; /* Firefox */
-  scrollbar-color: #dfe3fa white; /* Firefox: thumb and track */
+/* Chrome, Edge, Safari */
+::-webkit-scrollbar {
+  width: 4px;
+}
 
-  /* Webkit (Chrome, Safari) */
-  &::-webkit-scrollbar {
-    height: 6px; /* horizontal scrollbar height */
-  }
+::-webkit-scrollbar-track {
+  background: transparent;
+}
 
-  &::-webkit-scrollbar-track {
-    background: white;
-    border-radius: 10px;
-  }
+::-webkit-scrollbar-thumb {
+  background: #7c5dfa;
+  border-radius: 10px;
+}
 
-  &::-webkit-scrollbar-thumb {
-    background-color: white;
-    border-radius: 10px;
-  }
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #7c5dfa transparent;
 }
 
 body {

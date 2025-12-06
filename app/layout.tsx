@@ -32,7 +32,7 @@ export default function RootLayout({
             <ThemeProvider>
               <Header />
 
-              <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-scroll">
+              <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-y-auto">
                 <div className="md:max-w-[730px] md:mx-auto w-full">
                   <FilterHeader />
 

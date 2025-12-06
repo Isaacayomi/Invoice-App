@@ -21,6 +21,27 @@ export default function Page() {
         <InvoiceCard>
           <Draft />
         </InvoiceCard>
+        <InvoiceCard>
+          <Draft />
+        </InvoiceCard>
+        <InvoiceCard>
+          <Draft />
+        </InvoiceCard>
+        <InvoiceCard>
+          <Draft />
+        </InvoiceCard>
+        <InvoiceCard>
+          <Draft />
+        </InvoiceCard>
+        <InvoiceCard>
+          <Draft />
+        </InvoiceCard>
+        <InvoiceCard>
+          <Draft />
+        </InvoiceCard>
+        <InvoiceCard>
+          <Draft />
+        </InvoiceCard>
       </div>
       <InvoiceCreation />
     </>
