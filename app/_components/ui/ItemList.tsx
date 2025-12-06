@@ -72,7 +72,7 @@ function ItemList() {
         />
       </div>
 
-      <button className="hover:cursor-pointer flex items-center justify-center gap-2 bg-[#F9FAFE] rounded-lg w-full mx-auto text-center font-bold text-[15px] text-[#7E88C3] py-[18px] md:max-w-[504px] mb-[47px]">
+      <button className="hover:cursor-pointer flex items-center justify-center gap-2 bg-[#F9FAFE] dark:placeholder:text-white dark:bg-[#252945] dark:text-[#DFE3FA] rounded-full w-full mx-auto text-center font-bold text-[15px] text-[#7E88C3] py-[18px] md:max-w-[504px] mb-[47px]">
         <span>+</span>
         <span>Add New Item</span>
       </button>

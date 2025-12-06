@@ -25,7 +25,7 @@ function InvoiceCreation() {
             <div className="pb-[41px] ">
               {/* Bill From */}
               <div className="flex items-center justify-between pb-[22px]">
-                <p className="font-bold text-[24px] text-[#0C0E16]">
+                <p className="font-bold text-[24px] text-[#0C0E16] dark:text-white">
                   {mode}
 
                   {mode === "New Invoice" ? (
