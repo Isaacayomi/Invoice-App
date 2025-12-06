@@ -50,7 +50,7 @@ export function Calendar28() {
           id="date"
           value={value}
           placeholder="June 01, 2025"
-          className="border border-[#7E88C3] font-leagueSpartan !focus:border-[#7E88C3] dark:text-[#7E88C3] !focus:outline-[#7E88C3] !active:border-[#7E88C3]  pr-10 h-12 rounded-md"
+          className="border border-[#7E88C3] font-bold text-[15px] placeholder:text-[#7E88C3] font-leagueSpartan !focus:border-[#7E88C3] dark:text-[#7E88C3] !focus:outline-[#7E88C3] !active:border-[#7E88C3]  pr-10 h-12 rounded-md"
           onChange={(e) => {
             const date = new Date(e.target.value);
             setValue(e.target.value);

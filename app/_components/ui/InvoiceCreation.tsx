@@ -143,12 +143,32 @@ function InvoiceCreation() {
                     <select
                       name="payTerms"
                       id="payTerms"
-                      className="h-12 px-4 rounded-lg border border-[#7E88C3]  outline-[#7E88C3] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA] text-[15px] font-bold text-[#7E88C3] cursor-pointer"
+                      className=" dark:bg-[#252945] h-12 px-4 rounded-lg border border-[#7E88C3]  outline-[#7E88C3] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA] text-[15px] font-bold text-[#7E88C3] cursor-pointer"
                     >
-                      <option value="1">Net 1 Day</option>
-                      <option value="7">Net 7 Days</option>
-                      <option value="14">Net 14 Days</option>
-                      <option value="30">Net 30 Days</option>
+                      <option
+                        value="1"
+                        className="dark:text-[#7E88C3] font-bold"
+                      >
+                        Net 1 Day
+                      </option>
+                      <option
+                        value="7"
+                        className="dark:text-[#7E88C3] font-bold"
+                      >
+                        Net 7 Days
+                      </option>
+                      <option
+                        value="14"
+                        className="dark:text-[#7E88C3] font-bold"
+                      >
+                        Net 14 Days
+                      </option>
+                      <option
+                        value="30"
+                        className="dark:text-[#7E88C3] font-bold"
+                      >
+                        Net 30 Days
+                      </option>
                     </select>
                   </label>
                 </div>

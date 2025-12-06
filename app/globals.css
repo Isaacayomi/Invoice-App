@@ -98,7 +98,7 @@
 
 /* ===== INVOICE CALENDAR OVERRIDES ===== */
 .invoice-calendar .rdp-day {
-  color: #7e88c3 !important; /* base text color */
+  color: black !important; /* base text color */
   background-color: transparent !important;
   font-weight: bold;
   font-size: 15px;
