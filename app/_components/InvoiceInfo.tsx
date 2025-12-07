@@ -6,7 +6,6 @@ import Actions from "./ui/ActionsBar";
 import InvoiceDescription from "./ui/InvoiceDescription";
 import InvoiceTotal from "./ui/InvoiceTotal";
 import { SingleInvoiceType } from "../context/InvoiceContext";
-import IllustrationEmpty from "./ui/IllustrationEmpty";
 
 type InfoProp = {
   id: string;

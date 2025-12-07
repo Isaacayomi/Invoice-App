@@ -29,7 +29,7 @@ function FilterHeader() {
 
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] hidden md:block">
               There are{" "}
-              {totalInvoice === 0 ? "no invoices" : totalInvoice + "Invoices"}
+              {totalInvoice === 0 ? "no invoices" : totalInvoice + " Invoices"}
             </span>
           </p>
 

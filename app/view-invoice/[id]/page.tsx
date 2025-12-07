@@ -1,6 +1,4 @@
-import InvoiceInfo from "@/app/_components/InvoiceInfo";
-import StatusHeader from "@/app/_components/StatusHeader";
-import InvoiceCreation from "@/app/_components/ui/InvoiceCreation";
+import DisplayInvoice from "@/app/_components/DisplayInvoice";
 
 export type InvoiceParams = {
   params: {
@@ -9,15 +7,5 @@ export type InvoiceParams = {
 };
 export default function ViewInvoice({ params }: InvoiceParams) {
   const { id } = params;
-  return (
-    <>
-      <div className="md:hidden">
-        <StatusHeader />
-      </div>
-      <InvoiceInfo id={id} />
-
-      {/* Modal container */}
-      <InvoiceCreation />
-    </>
-  );
+  return <DisplayInvoice id={id} />;
 }
