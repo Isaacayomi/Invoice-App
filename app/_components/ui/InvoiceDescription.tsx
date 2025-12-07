@@ -3,9 +3,8 @@ import { SingleInvoiceType } from "@/app/types";
 
 function InvoiceDescription({ id }: SingleInvoiceType) {
   const { invoices } = useInvoiceContext();
-  const invoice: SingleInvoiceType | undefined = invoices.find(
-    (inv) => inv.id === id
-  );
+  const invoice = invoices.find((inv) => inv.id === id);
+  console.log(invoice);
   return (
     <>
       <div className="md:flex md:justify-between md:items-center md:px-8">

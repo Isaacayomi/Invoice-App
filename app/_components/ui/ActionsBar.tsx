@@ -8,9 +8,7 @@ import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 
 function ActionsBar() {
   const { invoices } = useInvoiceContext();
-  const invoice: SingleInvoiceType | undefined = invoices.find(
-    (inv) => inv.id === id
-  );
+  const invoice = invoices.find((inv) => inv.id);
   console.log(invoices);
 
   return (

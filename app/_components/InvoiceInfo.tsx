@@ -12,7 +12,8 @@ function InvoiceInfo({ id }: InfoProp) {
   const { invoices } = useInvoiceContext();
 
   // Find the invoice by ID
-  const invoice = invoices.find((inv: SingleInvoiceType) => inv.id === id);
+  const invoice = invoices.find((inv: SingleInvoiceType) => inv.id);
+  console.log(invoice);
 
   return (
     <>
@@ -22,10 +23,10 @@ function InvoiceInfo({ id }: InfoProp) {
         </div>
         <div className="px-6 bg-white dark:bg-[#1E2139] py-[25px] rounded-lg mb-14">
           <InvoiceDescription invoice={invoice} />
-          <InvoiceTotal invoice={invoice} />
+          <InvoiceTotal />
         </div>
         <div className="md:hidden">
-          <Actions invoice={invoice} />
+          <Actions />
         </div>
       </>
     </>
