@@ -59,7 +59,7 @@ function InvoiceDescription({ invoice }: InvoiceDescriptionProps) {
                   Bill To
                 </span>
                 <span className="font-bold text-[15px] dark:text-white text-[#0C0E16] md:pb-[7px]">
-                  Alex Grim
+                  {invoice.clientName}
                 </span>
               </p>
               <p className="flex flex-col text-[#7E88C3] dark:text-[#DFE3FA] font-medium text-[13px] leading-[-0.1px]">

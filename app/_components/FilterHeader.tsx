@@ -8,17 +8,18 @@ import { useRouter } from "next/navigation";
 import { useInvoiceContext } from "../context/useInvoiceContext";
 import { InvoiceParams } from "../view-invoice/[id]/page";
 
-function FilterHeader({ params }: InvoiceParams) {
-  const { id } = params;
+function FilterHeader() {
+  const { invoices, setOpen, toggleTheme } = useInvoiceContext();
   const pathName = usePathname();
   const router = useRouter();
-  const { setOpen, toggleTheme } = useInvoiceContext();
-  const { invoices } = useInvoiceContext();
   const totalInvoice = invoices.length;
+  const pathParts = pathName.split("/");
+  const invoiceId = pathParts[2];
+  console.log(invoiceId);
 
   return (
     <div className={`${toggleTheme ? "dark" : ""}`}>
-      {pathName !== `/view-invoice/${id}` ? (
+      {pathName !== `/view-invoice/${invoiceId}` ? (
         <div className="flex items-center justify-between mb-8">
           <p className="flex justify-center flex-col gap-[3px]">
             <span className="text-[24px] font-bold text-[#0C0E16] dark:text-white md:text-[36px]">

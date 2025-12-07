@@ -1,3 +1,5 @@
+"use client";
+
 import InvoiceInfo from "@/app/_components/InvoiceInfo";
 import StatusHeader from "@/app/_components/StatusHeader";
 import InvoiceCreation from "@/app/_components/ui/InvoiceCreation";
