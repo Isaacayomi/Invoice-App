@@ -58,7 +58,7 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
 
         {/* Desktop invoice card */}
         <Link
-          href="/view-invoice"
+          href={`/view-invoice/${id}`}
           className="hidden md:flex items-center justify-evenly  mb-4 py-4 px-6 rounded-2xl bg-white dark:text-[#DFE3FA] dark:bg-[#1E2139] cursor-pointer shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:scale-102 transition-all duration-100 hover:border border-[#7C5DFA]"
         >
           <p className="text-[15px] text-[#0C0E16] dark:text-[#DFE3FA] font-bold pr-7">

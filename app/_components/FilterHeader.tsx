@@ -6,8 +6,10 @@ import Button from "./ui/Button";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useInvoiceContext } from "../context/useInvoiceContext";
+import { InvoiceParams } from "../view-invoice/[id]/page";
 
-function FilterHeader() {
+function FilterHeader({ params }: InvoiceParams) {
+  const { id } = params;
   const pathName = usePathname();
   const router = useRouter();
   const { setOpen, toggleTheme } = useInvoiceContext();
@@ -16,7 +18,7 @@ function FilterHeader() {
 
   return (
     <div className={`${toggleTheme ? "dark" : ""}`}>
-      {pathName !== "/view-invoice" ? (
+      {pathName !== `/view-invoice/${id}` ? (
         <div className="flex items-center justify-between mb-8">
           <p className="flex justify-center flex-col gap-[3px]">
             <span className="text-[24px] font-bold text-[#0C0E16] dark:text-white md:text-[36px]">

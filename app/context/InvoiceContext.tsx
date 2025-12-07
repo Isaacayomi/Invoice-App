@@ -23,7 +23,7 @@ export type SingleInvoiceType = {
   clientAddress: AddressType;
 };
 
-type InvoiceContextType = {
+export type InvoiceContextType = {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   toggleTheme: boolean;

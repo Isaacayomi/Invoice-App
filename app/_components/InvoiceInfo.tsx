@@ -1,3 +1,5 @@
+"use client";
+
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import ActionsBar from "./ui/ActionsBar";
 import Actions from "./ui/ActionsBar";

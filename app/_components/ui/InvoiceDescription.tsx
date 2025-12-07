@@ -1,6 +1,6 @@
 import { SingleInvoiceType } from "@/app/context/InvoiceContext";
 
-type InvoiceDescriptionProps = {
+export type InvoiceDescriptionProps = {
   invoice: SingleInvoiceType;
 };
 
