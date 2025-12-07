@@ -21,7 +21,7 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
       <div key={total}>
         {/* Mobile invoice card */}
         <div className="mb-4 pb-[22px] px-6 bg-white dark:bg-[#1E2139] rounded-xl dark:text-[#DFE3FA] md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]">
-          <Link href="/view-invoice">
+          <Link href={`/view-invoice/${id}`}>
             <p className="flex items-center dark:text-[#DFE3FA] justify-between pb-6 pt-[25px]">
               <span className="text-[15px] text-[#0C0E16] dark:text-[#DFE3FA] font-bold">
                 <span className="text-[#858BB2]  text-[15px] italic tracking-[-0.25px] pr-0.5">

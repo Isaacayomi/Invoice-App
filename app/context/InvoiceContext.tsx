@@ -3,13 +3,24 @@
 import { createContext, useState } from "react";
 import data from "../data/data.json";
 
-type SingleInvoiceType = {
+export type AddressType = {
+  street: string;
+  city: string;
+  postCode: string;
+  country: string;
+};
+
+export type SingleInvoiceType = {
   clientName: string;
   status: string;
   id: string;
   description: string;
   total: number;
   paymentDue: string;
+  createdAt: string;
+  clientEmail: string;
+  senderAddress: AddressType;
+  clientAddress: AddressType;
 };
 
 type InvoiceContextType = {

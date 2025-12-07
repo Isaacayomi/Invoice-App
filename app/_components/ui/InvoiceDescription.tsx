@@ -1,21 +1,28 @@
-function InvoiceDescription() {
+import { SingleInvoiceType } from "@/app/context/InvoiceContext";
+
+type InvoiceDescriptionProps = {
+  invoice: SingleInvoiceType;
+};
+
+function InvoiceDescription({ invoice }: InvoiceDescriptionProps) {
   return (
     <>
       <div className="md:flex md:justify-between md:items-center md:px-8">
         <p className="flex flex-col pb-[30px] ">
           <span className="font-bold text-[15px] text-[#0C0E16] dark:text-white">
-            <span className="text-[#7E88C3] ">#</span>XM9141
+            <span className="text-[#7E88C3] ">#</span>
+            {invoice.id}
           </span>
           <span className="text-[#7E88C3] dark:text-[#DFE3FA] font-medium text-[13px]">
-            Graphic Design
+            {invoice.description}
           </span>
         </p>
 
         <p className="flex flex-col pb-[31px] text-[13px] text-[#7E88C3] dark:text-[#DFE3FA] font-medium md:text-right md:leading-[-0.1px] ">
-          <span>19 Union Terrace</span>
-          <span>London</span>
-          <span>E1 3EZ</span>
-          <span>United Kingdom</span>
+          <span>{invoice.senderAddress.street}</span>
+          <span>{invoice.senderAddress.city}</span>
+          <span>{invoice.senderAddress.postCode}</span>
+          <span>{invoice.senderAddress.country}</span>
         </p>
       </div>
 
@@ -28,7 +35,7 @@ function InvoiceDescription() {
                   Invoice Date
                 </span>
                 <span className="font-bold text-[15px] text-[#0C0E16] dark:text-white">
-                  21 Aug 2025
+                  {invoice.createdAt}
                 </span>
               </p>
             </div>
@@ -39,7 +46,7 @@ function InvoiceDescription() {
                   Payment Due
                 </span>
                 <span className="text-[#0C0E16] dark:text-white font-bold text-[15px]">
-                  20 Sep 2021
+                  {invoice.paymentDue}
                 </span>
               </p>
             </div>
@@ -56,10 +63,10 @@ function InvoiceDescription() {
                 </span>
               </p>
               <p className="flex flex-col text-[#7E88C3] dark:text-[#DFE3FA] font-medium text-[13px] leading-[-0.1px]">
-                <span>84 Church Way</span>
-                <span>Bradford</span>
-                <span>BD1 9PB</span>
-                <span>United Kingdom</span>
+                <span>{invoice.clientAddress.street}</span>
+                <span>{invoice.clientAddress.city}</span>
+                <span>{invoice.clientAddress.postCode}</span>
+                <span>{invoice.clientAddress.country}</span>
               </p>
             </div>
           </div>
@@ -70,7 +77,7 @@ function InvoiceDescription() {
             Sent to
           </p>
           <p className="font-bold text-[15px] text-[#0C0E16] dark:text-white">
-            <a href="mailto:alexgrim@mail.com">alexgrim@mail.com</a>
+            <a href={`mailto:${invoice.clientEmail}`}>{invoice.clientEmail}</a>
           </p>
         </div>
       </div>
