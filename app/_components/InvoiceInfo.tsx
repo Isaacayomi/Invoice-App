@@ -5,11 +5,8 @@ import ActionsBar from "./ui/ActionsBar";
 import Actions from "./ui/ActionsBar";
 import InvoiceDescription from "./ui/InvoiceDescription";
 import InvoiceTotal from "./ui/InvoiceTotal";
-import { SingleInvoiceType } from "../context/InvoiceContext";
-
-type InfoProp = {
-  id: string;
-};
+import { SingleInvoiceType } from "../types";
+import { InfoProp } from "../types";
 
 function InvoiceInfo({ id }: InfoProp) {
   const { invoices } = useInvoiceContext();

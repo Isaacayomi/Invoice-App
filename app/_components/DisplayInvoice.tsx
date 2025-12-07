@@ -1,12 +1,9 @@
+import { InfoProp } from "../types";
 import InvoiceInfo from "./InvoiceInfo";
 import StatusHeader from "./StatusHeader";
 import InvoiceCreation from "./ui/InvoiceCreation";
 
-export type DisplayInvoiceProp = {
-  id: string;
-};
-
-function DisplayInvoice({ id }: DisplayInvoiceProp) {
+function DisplayInvoice({ id }: InfoProp) {
   return (
     <>
       <div className="md:hidden">

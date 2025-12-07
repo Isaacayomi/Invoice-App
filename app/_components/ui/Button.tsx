@@ -1,10 +1,4 @@
-type ButtonProp = {
-  children: React.ReactNode;
-  backgroundColor: string;
-  padding?: string;
-  text?: string;
-  onClick?: () => void;
-};
+import { ButtonProp } from "@/app/types";
 
 function Button({
   children,

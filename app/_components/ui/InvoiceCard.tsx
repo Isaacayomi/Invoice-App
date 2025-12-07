@@ -1,17 +1,8 @@
 "use client";
 
+import { InvoiceCardProp } from "@/app/types";
 import Image from "next/image";
 import Link from "next/link";
-
-type InvoiceCardProp = {
-  invoice: {
-    id: string;
-    paymentDue: string;
-    clientName: string;
-    total: number;
-  };
-  children: React.ReactNode;
-};
 
 function InvoiceCard({ invoice, children }: InvoiceCardProp) {
   const { id, paymentDue, clientName, total } = invoice;

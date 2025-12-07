@@ -1,8 +1,4 @@
-import { SingleInvoiceType } from "@/app/context/InvoiceContext";
-
-export type InvoiceDescriptionProps = {
-  invoice: SingleInvoiceType;
-};
+import { InvoiceDescriptionProps } from "@/app/types";
 
 function InvoiceDescription({ invoice }: InvoiceDescriptionProps) {
   return (

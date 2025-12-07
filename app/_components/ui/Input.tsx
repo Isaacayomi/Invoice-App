@@ -1,11 +1,4 @@
-type InputProps = {
-  width?: string;
-  className?: string;
-  label: string;
-  type?: string;
-  placeholder?: string;
-  disabled?: true;
-};
+import { InputProps } from "@/app/types";
 
 function Input({
   width,

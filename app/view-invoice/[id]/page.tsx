@@ -1,11 +1,7 @@
 import DisplayInvoice from "@/app/_components/DisplayInvoice";
+import { InvoiceParams } from "@/app/types";
 
-export type InvoiceParams = {
-  params: {
-    id: string;
-  };
-};
-export default function ViewInvoice({ params }: InvoiceParams) {
-  const { id } = params;
+export default async function ViewInvoice({ params }: InvoiceParams) {
+  const { id } = await params;
   return <DisplayInvoice id={id} />;
 }
