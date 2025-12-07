@@ -6,7 +6,6 @@ import Button from "./ui/Button";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useInvoiceContext } from "../context/useInvoiceContext";
-import { InvoiceParams } from "../view-invoice/[id]/page";
 
 function FilterHeader() {
   const { invoices, setOpen, toggleTheme } = useInvoiceContext();
@@ -15,7 +14,6 @@ function FilterHeader() {
   const totalInvoice = invoices.length;
   const pathParts = pathName.split("/");
   const invoiceId = pathParts[2];
-  console.log(invoiceId);
 
   return (
     <div className={`${toggleTheme ? "dark" : ""}`}>

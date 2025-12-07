@@ -18,22 +18,20 @@ function InvoiceInfo({ id }: InfoProp) {
   // Find the invoice by ID
   const invoice = invoices.find((inv: SingleInvoiceType) => inv.id === id);
 
-  if (!invoice) {
-    return <IllustrationEmpty />;
-  }
-
   return (
     <>
-      <div className="hidden md:block">
-        <ActionsBar invoice={invoice} />
-      </div>
-      <div className="px-6 bg-white dark:bg-[#1E2139] py-[25px] rounded-lg mb-14">
-        <InvoiceDescription invoice={invoice} />
-        <InvoiceTotal invoice={invoice} />
-      </div>
-      <div className="md:hidden">
-        <Actions invoice={invoice} />
-      </div>
+      <>
+        <div className="hidden md:block">
+          <ActionsBar invoice={invoice} />
+        </div>
+        <div className="px-6 bg-white dark:bg-[#1E2139] py-[25px] rounded-lg mb-14">
+          <InvoiceDescription invoice={invoice} />
+          <InvoiceTotal invoice={invoice} />
+        </div>
+        <div className="md:hidden">
+          <Actions invoice={invoice} />
+        </div>
+      </>
     </>
   );
 }

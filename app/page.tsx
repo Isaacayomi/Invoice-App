@@ -1,13 +1,6 @@
 // import IllustrationEmpty from "./_components/ui/IllustrationEmpty";
-import InvoiceCreation from "./_components/ui/InvoiceCreation";
-import InvoiceLabel from "./_components/ui/InvoiceLabel";
+import InvoiceHome from "./_components/InvoiceHome";
 
 export default function Page() {
-  return (
-    <>
-      <InvoiceLabel />
-
-      <InvoiceCreation />
-    </>
-  );
+  return <InvoiceHome />;
 }
