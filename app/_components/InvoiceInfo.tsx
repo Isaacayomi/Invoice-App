@@ -18,7 +18,7 @@ function InvoiceInfo({ id }: InfoProp) {
     <>
       <>
         <div className="hidden md:block">
-          <ActionsBar invoice={invoice} />
+          <ActionsBar />
         </div>
         <div className="px-6 bg-white dark:bg-[#1E2139] py-[25px] rounded-lg mb-14">
           <InvoiceDescription invoice={invoice} />

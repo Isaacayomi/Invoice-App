@@ -1,6 +1,11 @@
-import { InvoiceDescriptionProps } from "@/app/types";
+import { useInvoiceContext } from "@/app/context/useInvoiceContext";
+import { SingleInvoiceType } from "@/app/types";
 
-function InvoiceDescription({ invoice }: InvoiceDescriptionProps) {
+function InvoiceDescription({ id }: SingleInvoiceType) {
+  const { invoices } = useInvoiceContext();
+  const invoice: SingleInvoiceType | undefined = invoices.find(
+    (inv) => inv.id === id
+  );
   return (
     <>
       <div className="md:flex md:justify-between md:items-center md:px-8">

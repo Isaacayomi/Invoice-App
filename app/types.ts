@@ -67,3 +67,7 @@ export type InvoiceCardProp = {
 export type InvoiceDescriptionProps = {
   invoice: SingleInvoiceType;
 };
+
+export type ActionBarProps = {
+  invoice: SingleInvoiceType;
+};

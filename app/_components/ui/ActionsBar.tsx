@@ -1,7 +1,18 @@
+"use client";
+import { SingleInvoiceType } from "@/app/types";
 import Actions from "./Action";
 import Pending from "./Pending";
+import Draft from "./Draft";
+import Paid from "./Paid";
+import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 
 function ActionsBar() {
+  const { invoices } = useInvoiceContext();
+  const invoice: SingleInvoiceType | undefined = invoices.find(
+    (inv) => inv.id === id
+  );
+  console.log(invoices);
+
   return (
     <>
       {/* Mobile actions */}
@@ -15,7 +26,9 @@ function ActionsBar() {
           <p className="text-[13px] font-medium text-[#858BB2] dark:text-[#DFE3FA]">
             Status
           </p>
-          <Pending />
+          {invoice.status === "pending" && <Pending />}
+          {invoice.status === "draft" && <Draft />}
+          {invoice.status === "paid" && <Paid />}
         </div>
 
         <div>
