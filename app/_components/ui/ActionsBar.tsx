@@ -13,7 +13,6 @@ function ActionsBar() {
 
   const { invoices, currentInvoiceId } = invoiceContext;
 
-  // Find the current invoice from the context ID
   const invoice = invoices.find((inv) => inv.id === currentInvoiceId);
 
   if (!invoice) return null;
