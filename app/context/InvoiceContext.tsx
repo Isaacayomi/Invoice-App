@@ -9,6 +9,7 @@ export const InvoiceContext = createContext<InvoiceContextType | null>(null);
 export function InvoiceProvider({ children }: ProviderProps) {
   const [open, setOpen] = useState(false);
   const [toggleTheme, setToggleTheme] = useState(false);
+  const [currentInvoiceId, setCurrentInvoiceId] = useState<string | null>(null);
 
   return (
     <InvoiceContext.Provider
@@ -17,6 +18,8 @@ export function InvoiceProvider({ children }: ProviderProps) {
         setOpen,
         toggleTheme,
         setToggleTheme,
+        currentInvoiceId,
+        setCurrentInvoiceId,
         invoices: data,
       }}
     >

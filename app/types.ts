@@ -18,11 +18,14 @@ export type SingleInvoiceType = {
   clientAddress: AddressType;
 };
 
+// types.ts
 export type InvoiceContextType = {
   open: boolean;
   setOpen: React.Dispatch<React.SetStateAction<boolean>>;
   toggleTheme: boolean;
   setToggleTheme: React.Dispatch<React.SetStateAction<boolean>>;
+  currentInvoiceId: string | null;
+  setCurrentInvoiceId: React.Dispatch<React.SetStateAction<string | null>>;
   invoices: SingleInvoiceType[];
 };
 
@@ -39,6 +42,7 @@ export type InvoiceParams = {
 export type InfoProp = {
   id: string;
 };
+
 export type ButtonProp = {
   children: React.ReactNode;
   backgroundColor: string;

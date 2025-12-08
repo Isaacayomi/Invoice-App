@@ -1,10 +1,21 @@
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import { SingleInvoiceType } from "@/app/types";
 
-function InvoiceDescription({ id }: SingleInvoiceType) {
-  const { invoices } = useInvoiceContext();
-  const invoice = invoices.find((inv) => inv.id === id);
-  console.log(invoice);
+function InvoiceDescription() {
+  const invoiceContext = useInvoiceContext();
+
+  if (!invoiceContext) return null;
+
+  const { invoices, currentInvoiceId } = invoiceContext;
+
+  if (!currentInvoiceId) return <p>No invoice selected</p>;
+
+  const invoice: SingleInvoiceType | undefined = invoices.find(
+    (inv) => inv.id === currentInvoiceId
+  );
+
+  if (!invoice) return null;
+
   return (
     <>
       <div className="md:flex md:justify-between md:items-center md:px-8">
@@ -27,7 +38,7 @@ function InvoiceDescription({ id }: SingleInvoiceType) {
       </div>
 
       <div className="md:flex md:gap-[118px] md:items-start md:pt-[21px] md:px-8">
-        <div className="flex items-center gap-[62px] pb-[35px] md:pb-[47px]  md:gap-[118px] ">
+        <div className="flex items-center gap-[62px] pb-[35px] md:pb-[47px] md:gap-[118px] ">
           <div className="flex flex-col gap-[31px]">
             <div>
               <p className="flex justify-center flex-col gap-[13px]">
@@ -84,4 +95,5 @@ function InvoiceDescription({ id }: SingleInvoiceType) {
     </>
   );
 }
+
 export default InvoiceDescription;
