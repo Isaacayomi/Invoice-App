@@ -18,6 +18,7 @@ function FilterHeader() {
   const isViewingInvoice = pathParts[1] === "view-invoice";
 
   const invoice = invoices.find((inv) => inv.id === invoiceId);
+  // console.log(invoice);
 
   if (isViewingInvoice && !invoice) {
     return <NotFound />;
