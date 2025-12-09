@@ -16,8 +16,7 @@ function InvoiceTotal() {
 
   if (!invoice) return null;
 
-  const items = invoice.items;
-  console.log(items);
+  const { items } = invoice;
 
   return (
     <>

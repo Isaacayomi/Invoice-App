@@ -23,6 +23,7 @@ export type SingleInvoiceType = {
   clientEmail: string;
   senderAddress: AddressType;
   clientAddress: AddressType;
+  items: ItemsType[];
 };
 
 export type InvoiceContextType = {
