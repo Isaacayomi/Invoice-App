@@ -5,6 +5,13 @@ export type AddressType = {
   country: string;
 };
 
+export type ItemsType = {
+  name: string;
+  quantity: number;
+  price: number;
+  total: number;
+};
+
 export type SingleInvoiceType = {
   clientName: string;
   status: string;

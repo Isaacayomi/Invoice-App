@@ -1,5 +1,5 @@
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
-import { SingleInvoiceType } from "@/app/types";
+import { ItemsType, SingleInvoiceType } from "@/app/types";
 
 function InvoiceTotal() {
   const invoiceContext = useInvoiceContext();
@@ -22,21 +22,18 @@ function InvoiceTotal() {
   return (
     <>
       <div className="bg-[#F9FAFE] dark:bg-[#252945] text-[15px] px-6 py-[25px] rounded-lg mb-4 md:hidden">
-        {items.map((item) => (
-          <div
-            key={item.name}
-            className="flex items-center justify-between pb-6"
-          >
+        {items.map(({ name, quantity, price, total }: ItemsType) => (
+          <div key={name} className="flex items-center justify-between pb-6">
             <p className="flex flex-col gap-2">
               <span className="text-[#0C0E16] dark:text-white font-bold">
-                {item.name}
+                {name}
               </span>
               <span className="text-[#7E88C3] dark:text-[#DFE3FA] font-bold">
-                {item.quantity} x £ {item.price}
+                {quantity} x £ {price}
               </span>
             </p>
             <p className="text-[#0C0E16] dark:text-white font-bold">
-              £ {item.total}
+              £ {total}
             </p>
           </div>
         ))}
@@ -54,16 +51,16 @@ function InvoiceTotal() {
           </thead>
 
           <tbody className="text-[15px] font-bold text-[#0C0E16] dark:text-white">
-            {items.map((item) => (
-              <tr key={item.name}>
-                <td className="pb-6">{item.name}</td>
+            {items.map(({ name, quantity, price, total }: ItemsType) => (
+              <tr key={name}>
+                <td className="pb-6">{name}</td>
                 <td className="text-right pb-6 text-[#7E88C3] dark:text-white">
-                  {item.quantity}
+                  {quantity}
                 </td>
                 <td className="text-right pb-6 text-[#7E88C3] dark:text-white">
-                  £ {item.price}
+                  £ {price}
                 </td>
-                <td className="text-right pb-6">£ {item.total}</td>
+                <td className="text-right pb-6">£ {total}</td>
               </tr>
             ))}
           </tbody>
