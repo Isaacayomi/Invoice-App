@@ -6,30 +6,43 @@ import Button from "./ui/Button";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useInvoiceContext } from "../context/useInvoiceContext";
+import NotFound from "../not-found";
 
 function FilterHeader() {
   const { invoices, setOpen, toggleTheme } = useInvoiceContext();
   const pathName = usePathname();
   const router = useRouter();
-  const totalInvoice = invoices.length;
+
   const pathParts = pathName.split("/");
   const invoiceId = pathParts[2];
+  const isViewingInvoice = pathParts[1] === "view-invoice";
+
+  const invoice = invoices.find((inv) => inv.id === invoiceId);
+
+  if (isViewingInvoice && !invoice) {
+    return <NotFound />;
+  }
 
   return (
     <div className={`${toggleTheme ? "dark" : ""}`}>
-      {pathName !== `/view-invoice/${invoiceId}` ? (
+      {!isViewingInvoice ? (
         <div className="flex items-center justify-between mb-8">
           <p className="flex justify-center flex-col gap-[3px]">
             <span className="text-[24px] font-bold text-[#0C0E16] dark:text-white md:text-[36px]">
               Invoices
             </span>
+
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] md:hidden">
-              {totalInvoice === 0 ? "No Invoice" : totalInvoice + "Invoices"}
+              {invoices.length === 0
+                ? "No Invoice"
+                : `${invoices.length} Invoices`}
             </span>
 
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] hidden md:block">
               There are{" "}
-              {totalInvoice === 0 ? "no invoices" : totalInvoice + " Invoices"}
+              {invoices.length === 0
+                ? "no invoices"
+                : `${invoices.length} Invoices`}
             </span>
           </p>
 

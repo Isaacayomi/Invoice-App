@@ -7,7 +7,7 @@ import Input from "./Input";
 import ItemList from "./ItemList";
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 
-function InvoiceCreation() {
+function InvoiceCreationForm() {
   const { open, setOpen } = useInvoiceContext();
 
   let mode = "Edit";
@@ -242,4 +242,4 @@ function InvoiceCreation() {
     </>
   );
 }
-export default InvoiceCreation;
+export default InvoiceCreationForm;

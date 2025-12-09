@@ -1,7 +1,7 @@
 import { InfoProp } from "../types";
 import InvoiceInfo from "./InvoiceInfo";
 import StatusHeader from "./StatusHeader";
-import InvoiceCreation from "./ui/InvoiceCreation";
+import InvoiceCreation from "./ui/InvoiceCreationForm";
 
 function DisplayInvoice({ id }: InfoProp) {
   return (
