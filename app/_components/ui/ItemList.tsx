@@ -1,7 +1,14 @@
 import Image from "next/image";
 import Input from "./Input";
+import { FormValues } from "@/app/types";
+import { useForm } from "react-hook-form";
 
 function ItemList() {
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>();
   return (
     <>
       {/* Mobile inputs */}
@@ -15,14 +22,28 @@ function ItemList() {
           label="Item Name"
           placeholder="Banner Design"
           className="pb-[25px]"
+          register={register("itemName", { required: "Can't be empty" })}
+          error={errors.itemName?.message}
         />
 
         <div className="flex items-center gap-4">
           <div className="w-16">
-            <Input label="Qty." type="text" placeholder="1" />
+            <Input
+              label="Qty."
+              type="number"
+              placeholder="1"
+              register={register("quantity", { required: "Can't be empty" })}
+              error={errors.quantity?.message}
+            />
           </div>
           <div className="w-[100px]">
-            <Input type="number" label="Price" placeholder="156.00" />
+            <Input
+              type="number"
+              label="Price"
+              placeholder="156.00"
+              register={register("price", { required: "Can't be empty" })}
+              error={errors.price?.message}
+            />
           </div>
           <div className="w-[100px]">
             <Input
@@ -31,6 +52,8 @@ function ItemList() {
               disabled
               className="border-none outline-none text-left pl-0"
               placeholder="156.00"
+              register={register("total", { required: "Can't be empty" })}
+              error={errors.total?.message}
             />
           </div>
           <Image
@@ -46,13 +69,31 @@ function ItemList() {
       {/* Tablet / Desktop inputs */}
       <div className="hidden md:flex items-center gap-4 pb-[29px]">
         <div className="w-[214px]">
-          <Input label="Item Name" type="text" placeholder="Banner Design" />
+          <Input
+            label="Item Name"
+            type="text"
+            placeholder="Banner Design"
+            register={register("itemName", { required: "Can't be empty" })}
+            error={errors.itemName?.message}
+          />
         </div>
         <div className="md:w-[60px]">
-          <Input label="Qty." type="number" placeholder="1" />
+          <Input
+            label="Qty."
+            type="number"
+            placeholder="1"
+            register={register("quantity", { required: "Can't be empty" })}
+            error={errors.quantity?.message}
+          />
         </div>
         <div className="w-[100px]">
-          <Input label="Price" type="number" placeholder="156.00" />
+          <Input
+            label="Price"
+            type="number"
+            placeholder="156.00"
+            register={register("price", { required: "Can't be empty" })}
+            error={errors.price?.message}
+          />
         </div>
         <div className="w-[100px]">
           <Input
@@ -61,6 +102,8 @@ function ItemList() {
             placeholder="156.00"
             disabled
             className="border-none outline-none text-left pl-0 pr-0"
+            register={register("total", { required: "Can't be empty" })}
+            error={errors.total?.message}
           />
         </div>
         <Image

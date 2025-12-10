@@ -86,3 +86,21 @@ export type InvoiceDescriptionProps = {
 export type ActionBarProps = {
   invoice: SingleInvoiceType;
 };
+
+export type FormValues = {
+  address: string;
+  city: string;
+  code: string;
+  country: string;
+  clientName: string;
+  clientMail: string;
+  clientAddress: string;
+  clientCity: string;
+  clientCode: string;
+  description: string;
+  clientCountry: string;
+  itemName: string;
+  quantity: number;
+  price: number;
+  total: number;
+};

@@ -7,21 +7,7 @@ import { Calendar28 } from "./CustomDateInput";
 import Input from "./Input";
 import ItemList from "./ItemList";
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
-import { SingleInvoiceType } from "@/app/types";
-
-type FormValues = {
-  address: string;
-  city: string;
-  code: string;
-  country: string;
-  clientName: string;
-  clientMail: string;
-  clientAddress: string;
-  clientCity: string;
-  clientCode: string;
-  clientCountry: string;
-  description: string;
-};
+import { FormValues, SingleInvoiceType } from "@/app/types";
 
 function InvoiceCreationForm() {
   const { open, setOpen, invoices, currentInvoiceId } = useInvoiceContext();
