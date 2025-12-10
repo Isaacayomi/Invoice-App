@@ -8,7 +8,7 @@ function InvoiceDescription() {
 
   const { invoices, currentInvoiceId } = invoiceContext;
 
-  if (!currentInvoiceId) return <p>No invoice selected</p>;
+  if (!currentInvoiceId) return null;
 
   const invoice: SingleInvoiceType | undefined = invoices.find(
     (inv) => inv.id === currentInvoiceId

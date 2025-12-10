@@ -7,6 +7,7 @@ import { Calendar28 } from "./CustomDateInput";
 import Input from "./Input";
 import ItemList from "./ItemList";
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
+import { SingleInvoiceType } from "@/app/types";
 
 type FormValues = {
   address: string;
@@ -23,9 +24,7 @@ type FormValues = {
 };
 
 function InvoiceCreationForm() {
-  const { open, setOpen } = useInvoiceContext();
-  const pathName = usePathname();
-  const mode = pathName === "/" ? "New Invoice" : "Edit";
+  const { open, setOpen, invoices, currentInvoiceId } = useInvoiceContext();
 
   const {
     register,
@@ -36,18 +35,27 @@ function InvoiceCreationForm() {
   const onSubmit = (data: FormValues) => {
     console.log(data);
   };
+  const pathName = usePathname();
+  const mode = pathName === "/" ? "New Invoice" : "Edit";
+
+  if (!currentInvoiceId) return null;
+
+  const invoice: SingleInvoiceType | undefined = invoices.find(
+    (inv) => inv.id === currentInvoiceId
+  );
+
+  if (!invoice) return null;
 
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-[72px] md:pt-[72px] lg:pt-0 lg:left-25 scrollbar-y ">
       <div className="bg-white dark:bg-[#141625] w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14 overflow-x-hidden">
-        {/* Header */}
         <div className="flex items-center justify-between pb-[22px]">
           <p className="font-bold text-[24px] text-[#0C0E16] dark:text-white">
             {mode}{" "}
             {mode !== "New Invoice" && (
-              <span className="text-[#7E88C3]"> #XM9141</span>
+              <span className="text-[#7E88C3]"> #{invoice.id}</span>
             )}
           </p>
           <button
@@ -58,7 +66,6 @@ function InvoiceCreationForm() {
           </button>
         </div>
 
-        {/* Bill From */}
         <p className="font-bold text-[15px] text-[#7C5DFA] pb-6 tracking-[-0.25px]">
           Bill From
         </p>
@@ -104,7 +111,6 @@ function InvoiceCreationForm() {
             </div>
           </div>
 
-          {/* Bill To */}
           <p className="font-bold text-[15px] text-[#7C5DFA] pb-6 tracking-[-0.25px]">
             Bill To
           </p>
@@ -175,7 +181,6 @@ function InvoiceCreationForm() {
             </div>
           </div>
 
-          {/* Payment Terms & Project Description */}
           <div className="md:flex items-center gap-6">
             <div className="md:w-60">
               <Calendar28 />
@@ -209,7 +214,6 @@ function InvoiceCreationForm() {
 
           <ItemList />
 
-          {/* Actions */}
           <div className="flex items-center justify-between pt-[30px] pb-[22px]">
             <Button
               onClick={() => setOpen(false)}
