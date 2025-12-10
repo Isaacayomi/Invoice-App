@@ -19,6 +19,7 @@ function InvoiceCreationForm() {
     watch,
     formState: { errors },
     setValue,
+    reset,
   } = useForm<FormValues>();
 
   function onSubmit(data: FormValues) {
@@ -230,6 +231,8 @@ function InvoiceCreationForm() {
               <Button
                 onClick={() => {
                   handleSubmit(onSubmit);
+                  // reset();
+                  // setOpen(false);
                 }}
                 backgroundColor="bg-[#7C5DFA] hover:bg-[#7C5DFA]/50"
                 padding="py-[18px] px-[25px]"
