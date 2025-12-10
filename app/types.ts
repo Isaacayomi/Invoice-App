@@ -103,4 +103,5 @@ export type FormValues = {
   quantity: number;
   price: number;
   total: number;
+  paymentTerms: number;
 };

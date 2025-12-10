@@ -21,16 +21,14 @@ function InvoiceCreationForm() {
   const onSubmit = (data: FormValues) => {
     console.log(data);
   };
+
   const pathName = usePathname();
   const mode = pathName === "/" ? "New Invoice" : "Edit";
 
-  if (!currentInvoiceId) return null;
-
-  const invoice: SingleInvoiceType | undefined = invoices.find(
-    (inv) => inv.id === currentInvoiceId
-  );
-
-  if (!invoice) return null;
+  const invoice: SingleInvoiceType | undefined =
+    mode !== "New Invoice" && currentInvoiceId
+      ? invoices.find((inv) => inv.id === currentInvoiceId)
+      : undefined;
 
   if (!open) return null;
 
@@ -40,7 +38,7 @@ function InvoiceCreationForm() {
         <div className="flex items-center justify-between pb-[22px]">
           <p className="font-bold text-[24px] text-[#0C0E16] dark:text-white">
             {mode}{" "}
-            {mode !== "New Invoice" && (
+            {mode !== "New Invoice" && invoice && (
               <span className="text-[#7E88C3]"> #{invoice.id}</span>
             )}
           </p>
@@ -177,7 +175,7 @@ function InvoiceCreationForm() {
                   Payment Terms
                 </span>
                 <select
-                  {...register("description")}
+                  {...register("paymentTerms")}
                   className="dark:bg-[#252945] h-12 px-4 rounded-lg border border-[#7E88C3] outline-[#7E88C3] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA] text-[15px] font-bold text-[#7E88C3] cursor-pointer"
                 >
                   <option value="1">Net 1 Day</option>
