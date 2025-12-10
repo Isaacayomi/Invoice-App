@@ -73,6 +73,7 @@ export type InputProps = {
   register?: UseFormRegisterReturn;
   error?: string;
   value?: number;
+  readOnly?: true;
 };
 export type InvoiceCardProp = {
   invoice: {

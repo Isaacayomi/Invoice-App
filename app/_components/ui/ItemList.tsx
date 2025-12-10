@@ -44,9 +44,10 @@ function ItemList({ register, errors, total }: ItemListProps) {
               label="Total"
               type="number"
               disabled
+              readOnly
+              value={total}
               className="border-none outline-none text-left pl-0"
               placeholder="156.00"
-              value={total}
             />
           </div>
           <Image
@@ -93,9 +94,9 @@ function ItemList({ register, errors, total }: ItemListProps) {
             label="Total"
             type="number"
             placeholder="156.00"
-            disabled
-            className="border-none outline-none text-left pl-0 pr-0"
+            readOnly
             value={total}
+            className="border-none outline-none text-left pl-0 pr-0"
           />
         </div>
         <Image
