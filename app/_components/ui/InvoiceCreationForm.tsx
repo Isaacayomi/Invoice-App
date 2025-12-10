@@ -8,6 +8,7 @@ import Input from "./Input";
 import ItemList from "./ItemList";
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import { FormValues, SingleInvoiceType } from "@/app/types";
+import { useEffect } from "react";
 
 function InvoiceCreationForm() {
   const { open, setOpen, invoices, currentInvoiceId } = useInvoiceContext();
@@ -15,12 +16,22 @@ function InvoiceCreationForm() {
   const {
     register,
     handleSubmit,
+    watch,
     formState: { errors },
+    setValue,
   } = useForm<FormValues>();
 
-  const onSubmit = (data: FormValues) => {
+  function onSubmit(data: FormValues) {
     console.log(data);
-  };
+  }
+
+  const quantity = watch("quantity") || 0;
+  const price = watch("price") || 0;
+  const total = Number(quantity) * Number(price);
+
+  useEffect(() => {
+    setValue("total", Number(quantity) * Number(price));
+  }, [quantity, price, setValue]);
 
   const pathName = usePathname();
   const mode = pathName === "/" ? "New Invoice" : "Edit";
@@ -196,7 +207,7 @@ function InvoiceCreationForm() {
             error={errors.description?.message}
           />
 
-          <ItemList />
+          <ItemList register={register} errors={errors} total={total} />
 
           <div className="flex items-center justify-between pt-[30px] pb-[22px]">
             <Button
@@ -217,6 +228,9 @@ function InvoiceCreationForm() {
                 Save as Draft
               </Button>
               <Button
+                onClick={() => {
+                  handleSubmit(onSubmit);
+                }}
                 backgroundColor="bg-[#7C5DFA] hover:bg-[#7C5DFA]/50"
                 padding="py-[18px] px-[25px]"
                 text="font-bold text-[15px] text-white w-[128px]"

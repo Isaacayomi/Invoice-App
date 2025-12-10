@@ -1,14 +1,8 @@
 import Image from "next/image";
 import Input from "./Input";
-import { FormValues } from "@/app/types";
-import { useForm } from "react-hook-form";
+import { ItemListProps } from "@/app/types";
 
-function ItemList() {
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-  } = useForm<FormValues>();
+function ItemList({ register, errors, total }: ItemListProps) {
   return (
     <>
       {/* Mobile inputs */}
@@ -52,8 +46,7 @@ function ItemList() {
               disabled
               className="border-none outline-none text-left pl-0"
               placeholder="156.00"
-              register={register("total", { required: "Can't be empty" })}
-              error={errors.total?.message}
+              value={total}
             />
           </div>
           <Image
@@ -102,8 +95,7 @@ function ItemList() {
             placeholder="156.00"
             disabled
             className="border-none outline-none text-left pl-0 pr-0"
-            register={register("total", { required: "Can't be empty" })}
-            error={errors.total?.message}
+            value={total}
           />
         </div>
         <Image

@@ -1,4 +1,8 @@
-import { UseFormRegisterReturn } from "react-hook-form";
+import {
+  FieldErrors,
+  UseFormRegister,
+  UseFormRegisterReturn,
+} from "react-hook-form";
 
 export type AddressType = {
   street: string;
@@ -68,6 +72,7 @@ export type InputProps = {
   disabled?: true;
   register?: UseFormRegisterReturn;
   error?: string;
+  value?: number;
 };
 export type InvoiceCardProp = {
   invoice: {
@@ -104,4 +109,10 @@ export type FormValues = {
   price: number;
   total: number;
   paymentTerms: number;
+};
+
+export type ItemListProps = {
+  register: UseFormRegister<FormValues>;
+  errors: FieldErrors<FormValues>;
+  total: number;
 };
