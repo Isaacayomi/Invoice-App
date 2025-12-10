@@ -1,4 +1,4 @@
-import { FieldError, UseFormRegisterReturn } from "react-hook-form";
+import { UseFormRegisterReturn } from "react-hook-form";
 
 export type AddressType = {
   street: string;
@@ -67,7 +67,7 @@ export type InputProps = {
   placeholder?: string;
   disabled?: true;
   register?: UseFormRegisterReturn;
-  error?: FieldError;
+  error?: string;
 };
 export type InvoiceCardProp = {
   invoice: {
