@@ -2,7 +2,7 @@
 
 import { createContext, useState } from "react";
 import data from "../data/data.json";
-import { InvoiceContextType, ProviderProps } from "../types";
+import { InvoiceContextType, ProviderProps, SingleInvoiceType } from "../types";
 
 export const InvoiceContext = createContext<InvoiceContextType | null>(null);
 
@@ -10,6 +10,12 @@ export function InvoiceProvider({ children }: ProviderProps) {
   const [open, setOpen] = useState(false);
   const [toggleTheme, setToggleTheme] = useState(false);
   const [currentInvoiceId, setCurrentInvoiceId] = useState<string | null>(null);
+
+  const [invoices, setInvoices] = useState<SingleInvoiceType[]>(data);
+
+  function addInvoice(invoice: SingleInvoiceType) {
+    setInvoices((prev) => [...prev, invoice]);
+  }
 
   return (
     <InvoiceContext.Provider
@@ -20,7 +26,8 @@ export function InvoiceProvider({ children }: ProviderProps) {
         setToggleTheme,
         currentInvoiceId,
         setCurrentInvoiceId,
-        invoices: data,
+        invoices,
+        addInvoice,
       }}
     >
       {children}

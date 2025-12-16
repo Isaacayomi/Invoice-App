@@ -40,6 +40,7 @@ export type InvoiceContextType = {
   currentInvoiceId: string | null;
   setCurrentInvoiceId: React.Dispatch<React.SetStateAction<string | null>>;
   invoices: SingleInvoiceType[];
+  addInvoice: (invoice: SingleInvoiceType) => void;
 };
 
 export type ProviderProps = {
@@ -63,6 +64,7 @@ export type ButtonProp = {
   text?: string;
   onClick?: () => void;
 };
+
 export type InputProps = {
   width?: string;
   className?: string;
@@ -75,6 +77,7 @@ export type InputProps = {
   value?: number;
   readOnly?: true;
 };
+
 export type InvoiceCardProp = {
   invoice: {
     id: string;
@@ -110,6 +113,7 @@ export type FormValues = {
   price: number;
   total: number;
   paymentTerms: number;
+  status: string;
 };
 
 export type ItemListProps = {

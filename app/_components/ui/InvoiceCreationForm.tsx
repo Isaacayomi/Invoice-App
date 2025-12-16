@@ -9,9 +9,11 @@ import ItemList from "./ItemList";
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import { FormValues, SingleInvoiceType } from "@/app/types";
 import { useEffect } from "react";
+import { addDays } from "@/app/utils/date";
 
 function InvoiceCreationForm() {
-  const { open, setOpen, invoices, currentInvoiceId } = useInvoiceContext();
+  const { open, setOpen, invoices, currentInvoiceId, addInvoice } =
+    useInvoiceContext();
 
   const {
     register,
@@ -23,6 +25,49 @@ function InvoiceCreationForm() {
   } = useForm<FormValues>();
 
   function onSubmit(data: FormValues) {
+    const createdAt = new Date();
+
+    const paymentDue = addDays(createdAt, Number(data.paymentTerms))
+      .toISOString()
+      .split("T")[0];
+
+    const newInvoice: SingleInvoiceType = {
+      id: crypto.randomUUID().slice(0, 6).toUpperCase(),
+      status: "paid",
+      clientName: data.clientName,
+      clientEmail: data.clientMail,
+      description: data.description,
+      paymentDue,
+      createdAt: new Date().toISOString().split("T")[0],
+
+      senderAddress: {
+        street: data.address,
+        city: data.city,
+        postCode: data.code,
+        country: data.country,
+      },
+
+      clientAddress: {
+        street: data.clientAddress,
+        city: data.clientCity,
+        postCode: data.clientCode,
+        country: data.clientCountry,
+      },
+
+      items: [
+        {
+          name: data.itemName,
+          quantity: Number(data.quantity),
+          price: Number(data.price),
+          total,
+        },
+      ],
+
+      total,
+    };
+
+    addInvoice(newInvoice);
+    setOpen(false);
     console.log(data);
   }
 
