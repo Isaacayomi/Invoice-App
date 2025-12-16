@@ -10,6 +10,8 @@ import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import { FormValues, SingleInvoiceType } from "@/app/types";
 import { useEffect } from "react";
 import { addDays } from "@/app/utils/date";
+import { createInvoiceFromForm } from "@/app/utils/invoice";
+import toast from "react-hot-toast";
 
 function InvoiceCreationForm() {
   const { open, setOpen, invoices, currentInvoiceId, addInvoice } =
@@ -21,54 +23,41 @@ function InvoiceCreationForm() {
     watch,
     formState: { errors },
     setValue,
-    // reset,
+    reset,
   } = useForm<FormValues>();
 
   function onSubmit(data: FormValues) {
-    const createdAt = new Date();
-
-    const paymentDue = addDays(createdAt, Number(data.paymentTerms))
-      .toISOString()
-      .split("T")[0];
-
-    const newInvoice: SingleInvoiceType = {
-      id: crypto.randomUUID().slice(0, 6).toUpperCase(),
-      status: "paid",
-      clientName: data.clientName,
-      clientEmail: data.clientMail,
-      description: data.description,
-      paymentDue,
-      createdAt: new Date().toISOString().split("T")[0],
-
-      senderAddress: {
-        street: data.address,
-        city: data.city,
-        postCode: data.code,
-        country: data.country,
-      },
-
-      clientAddress: {
-        street: data.clientAddress,
-        city: data.clientCity,
-        postCode: data.clientCode,
-        country: data.clientCountry,
-      },
-
-      items: [
-        {
-          name: data.itemName,
-          quantity: Number(data.quantity),
-          price: Number(data.price),
-          total,
-        },
-      ],
-
-      total,
-    };
-
+    const newInvoice = createInvoiceFromForm(data, "paid");
     addInvoice(newInvoice);
     setOpen(false);
-    console.log(data);
+    toast("Invoice successfully sent", {
+      icon: "",
+      style: {
+        background: "#0C0E16",
+        color: "#DFE3FA",
+        border: "1px solid #DFE3FA",
+        padding: "16px",
+        borderRadius: "8px",
+        maxWidth: "300px",
+        textAlign: "center",
+        fontSize: "16px",
+      },
+    });
+  }
+
+  function onSubmitDraft(data: FormValues) {
+    const newInvoice = createInvoiceFromForm(data, "draft");
+    addInvoice(newInvoice);
+    setOpen(false);
+    toast("Invoice Saved as Draft");
+    reset();
+  }
+
+  function onSubmitPending(data: FormValues) {
+    const newInvoice = createInvoiceFromForm(data, "pending");
+    addInvoice(newInvoice);
+    setOpen(false);
+    toast("Changes Discarded");
   }
 
   const quantity = watch("quantity") || 0;
@@ -257,7 +246,10 @@ function InvoiceCreationForm() {
 
           <div className="flex items-center justify-between pt-[30px] pb-[22px]">
             <Button
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                handleSubmit(onSubmitPending);
+                setOpen(false);
+              }}
               backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
               padding="py-[18px] px-[27px]"
               text="font-bold text-[15px] text-[#7E88C3] w-[96px] text-center cursor-pointer"
@@ -267,6 +259,7 @@ function InvoiceCreationForm() {
 
             <div className="flex items-center gap-2">
               <Button
+                onClick={handleSubmit(onSubmitDraft)}
                 backgroundColor="bg-[#373B53] hover:bg-[#373B53]/50"
                 padding="py-[18px] px-[25px]"
                 text="font-bold text-[15px] text-[#888EB0] w-[133px] text-center"
@@ -274,11 +267,7 @@ function InvoiceCreationForm() {
                 Save as Draft
               </Button>
               <Button
-                onClick={() => {
-                  handleSubmit(onSubmit);
-                  // reset();
-                  // setOpen(false);
-                }}
+                onClick={handleSubmit(onSubmit)}
                 backgroundColor="bg-[#7C5DFA] hover:bg-[#7C5DFA]/50"
                 padding="py-[18px] px-[25px]"
                 text="font-bold text-[15px] text-white w-[128px]"
