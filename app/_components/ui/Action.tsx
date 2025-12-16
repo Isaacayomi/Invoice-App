@@ -32,6 +32,7 @@ function Actions() {
       <AlertDialogDemo />
       {invoice.status === "paid" ? null : (
         <Button
+          onClick={() => {}}
           backgroundColor="bg-[#7C5DFA] hover:bg-[#7c5dfa5e]"
           padding="py-[18px] px-[27px]"
           text="font-bold text-[15px] text-white w-[149px] text-center cursor-pointer"

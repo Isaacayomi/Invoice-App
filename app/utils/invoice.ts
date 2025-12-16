@@ -3,7 +3,7 @@ import { addDays } from "./date";
 
 export function createInvoiceFromForm(
   data: FormValues,
-  status: "draft" | "paid" | "pending"
+  status: "draft" | "pending"
 ): SingleInvoiceType {
   const createdAt = new Date();
   const paymentDue = addDays(createdAt, Number(data.paymentTerms))

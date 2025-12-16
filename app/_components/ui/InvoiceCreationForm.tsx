@@ -27,29 +27,20 @@ function InvoiceCreationForm() {
   } = useForm<FormValues>();
 
   function onSubmit(data: FormValues) {
-    const newInvoice = createInvoiceFromForm(data, "paid");
+    const newInvoice = createInvoiceFromForm(data, "pending");
     addInvoice(newInvoice);
     setOpen(false);
-    toast("Invoice successfully sent", {
-      icon: "",
-      style: {
-        background: "#0C0E16",
-        color: "#DFE3FA",
-        border: "1px solid #DFE3FA",
-        padding: "16px",
-        borderRadius: "8px",
-        maxWidth: "300px",
-        textAlign: "center",
-        fontSize: "16px",
-      },
-    });
+    toast.success("Invoice successfully sent");
+    reset();
   }
 
   function onSubmitDraft(data: FormValues) {
     const newInvoice = createInvoiceFromForm(data, "draft");
     addInvoice(newInvoice);
     setOpen(false);
-    toast("Invoice Saved as Draft");
+    toast("Invoice Saved as Draft", {
+      icon: "💾",
+    });
     reset();
   }
 
@@ -57,7 +48,7 @@ function InvoiceCreationForm() {
     const newInvoice = createInvoiceFromForm(data, "pending");
     addInvoice(newInvoice);
     setOpen(false);
-    toast("Changes Discarded");
+    toast("Changes discarded.", { icon: "⚠️" });
   }
 
   const quantity = watch("quantity") || 0;
@@ -247,7 +238,6 @@ function InvoiceCreationForm() {
           <div className="flex items-center justify-between pt-[30px] pb-[22px]">
             <Button
               onClick={() => {
-                handleSubmit(onSubmitPending);
                 setOpen(false);
               }}
               backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
