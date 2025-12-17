@@ -40,6 +40,7 @@ export type InvoiceContextType = {
   currentInvoiceId: string | null;
   setCurrentInvoiceId: React.Dispatch<React.SetStateAction<string | null>>;
   invoices: SingleInvoiceType[];
+  setInvoices: React.Dispatch<React.SetStateAction<SingleInvoiceType[]>>;
   addInvoice: (invoice: SingleInvoiceType) => void;
 };
 

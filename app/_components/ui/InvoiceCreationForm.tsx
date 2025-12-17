@@ -9,7 +9,6 @@ import ItemList from "./ItemList";
 import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import { FormValues, SingleInvoiceType } from "@/app/types";
 import { useEffect } from "react";
-import { addDays } from "@/app/utils/date";
 import { createInvoiceFromForm } from "@/app/utils/invoice";
 import toast from "react-hot-toast";
 
@@ -26,12 +25,17 @@ function InvoiceCreationForm() {
     reset,
   } = useForm<FormValues>();
 
+  let draftInvoice;
+  let pendingInvoice;
+
   function onSubmit(data: FormValues) {
     const newInvoice = createInvoiceFromForm(data, "pending");
     addInvoice(newInvoice);
     setOpen(false);
     toast.success("Invoice successfully sent");
     reset();
+    pendingInvoice = newInvoice;
+    console.log(pendingInvoice);
   }
 
   function onSubmitDraft(data: FormValues) {
@@ -42,13 +46,8 @@ function InvoiceCreationForm() {
       icon: "💾",
     });
     reset();
-  }
-
-  function onSubmitPending(data: FormValues) {
-    const newInvoice = createInvoiceFromForm(data, "pending");
-    addInvoice(newInvoice);
-    setOpen(false);
-    toast("Changes discarded.", { icon: "⚠️" });
+    draftInvoice = newInvoice;
+    console.log(draftInvoice);
   }
 
   const quantity = watch("quantity") || 0;
@@ -74,7 +73,7 @@ function InvoiceCreationForm() {
       <div className="bg-white dark:bg-[#141625] w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14 overflow-x-hidden">
         <div className="flex items-center justify-between pb-[22px]">
           <p className="font-bold text-[24px] text-[#0C0E16] dark:text-white">
-            {mode}{" "}
+            {mode}
             {mode !== "New Invoice" && invoice && (
               <span className="text-[#7E88C3]"> #{invoice.id}</span>
             )}

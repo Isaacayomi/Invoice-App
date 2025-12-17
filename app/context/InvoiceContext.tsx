@@ -27,6 +27,7 @@ export function InvoiceProvider({ children }: ProviderProps) {
         currentInvoiceId,
         setCurrentInvoiceId,
         invoices,
+        setInvoices,
         addInvoice,
       }}
     >
