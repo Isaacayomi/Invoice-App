@@ -1,3 +1,5 @@
+"use client";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -10,8 +12,30 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import Button from "./Button";
+import { useInvoiceContext } from "@/app/context/useInvoiceContext";
+import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
 
 export function AlertDialogDemo() {
+  const router = useRouter();
+  const invoiceContext = useInvoiceContext();
+
+  if (!invoiceContext) return;
+
+  const { invoices, currentInvoiceId, setInvoices } = invoiceContext;
+
+  const invoice = invoices.find((inv) => inv.id === currentInvoiceId);
+  function handleDelete() {
+    if (!invoice) return;
+
+    const updatedInvoices = invoices.filter(
+      (inv) => inv.id !== currentInvoiceId
+    );
+    setInvoices(updatedInvoices);
+    toast.success("Invoice Deleted");
+    router.back();
+  }
+
   return (
     <AlertDialog>
       <AlertDialogTrigger asChild>
@@ -62,6 +86,7 @@ export function AlertDialogDemo() {
           </AlertDialogCancel>
 
           <AlertDialogAction
+            onClick={handleDelete}
             className="
               bg-[#EC5757] hover:bg-[#EC5757]/50 
               text-[15px] w-[89px] rounded-full py-[18px] px-6 font-bold h-12

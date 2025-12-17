@@ -25,17 +25,12 @@ function InvoiceCreationForm() {
     reset,
   } = useForm<FormValues>();
 
-  let draftInvoice;
-  let pendingInvoice;
-
   function onSubmit(data: FormValues) {
     const newInvoice = createInvoiceFromForm(data, "pending");
     addInvoice(newInvoice);
     setOpen(false);
     toast.success("Invoice successfully sent");
     reset();
-    pendingInvoice = newInvoice;
-    console.log(pendingInvoice);
   }
 
   function onSubmitDraft(data: FormValues) {
@@ -46,8 +41,6 @@ function InvoiceCreationForm() {
       icon: "💾",
     });
     reset();
-    draftInvoice = newInvoice;
-    console.log(draftInvoice);
   }
 
   const quantity = watch("quantity") || 0;
