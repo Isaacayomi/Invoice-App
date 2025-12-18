@@ -105,8 +105,9 @@ function InvoiceCreationForm() {
               </div>
               <div className="w-[152px]">
                 <Input
+                  className="uppercase"
                   label="Post Code"
-                  type="number"
+                  type="string"
                   placeholder="E1 3EZ"
                   register={register("code", { required: "Can't be empty" })}
                   error={errors.code?.message}
@@ -171,8 +172,9 @@ function InvoiceCreationForm() {
               </div>
               <div className="w-[152px]">
                 <Input
+                  className="uppercase"
                   label="Post Code"
-                  type="number"
+                  type="string"
                   placeholder="BD1 9PB"
                   register={register("clientCode", {
                     required: "Can't be empty",

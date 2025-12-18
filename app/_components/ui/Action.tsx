@@ -41,7 +41,7 @@ function Actions() {
       )}
 
       <AlertDialogDemo />
-      {invoice.status === "paid" ? null : (
+      {invoice.status === "paid" || invoice.status === "draft" ? null : (
         <Button
           onClick={handleMarkAsPaid}
           backgroundColor="bg-[#7C5DFA] hover:bg-[#7c5dfa5e]"

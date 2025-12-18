@@ -24,16 +24,14 @@ export function AlertDialogDemo() {
 
   const { invoices, currentInvoiceId, setInvoices } = invoiceContext;
 
-  const invoice = invoices.find((inv) => inv.id === currentInvoiceId);
   function handleDelete() {
-    if (!invoice) return;
-
+    router.back();
     const updatedInvoices = invoices.filter(
       (inv) => inv.id !== currentInvoiceId
     );
     setInvoices(updatedInvoices);
+
     toast.success("Invoice Deleted");
-    router.back();
   }
 
   return (
