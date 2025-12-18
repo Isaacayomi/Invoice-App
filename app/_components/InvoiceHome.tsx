@@ -10,7 +10,10 @@ function InvoiceHome() {
   return (
     <>
       {invoices.length === 0 ? (
-        <IllustrationEmpty />
+        <>
+          <IllustrationEmpty />
+          <InvoiceCreation />
+        </>
       ) : (
         <>
           <InvoiceLabel />

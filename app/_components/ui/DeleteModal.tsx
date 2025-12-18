@@ -51,20 +51,20 @@ export function AlertDialogDemo() {
       <AlertDialogContent
         className=" max-w-[400px] w-full mx-auto md:w-[480px]
           px-12 pt-[51px] pb-12
-          max-md:px-6 max-md:pt-6 max-md:pb-6
+          max-md:px-6 max-md:pt-6 max-md:pb-6 dark:bg-[#141625] dark:border-none
         "
       >
         <AlertDialogHeader className="max-md:text-center">
           <AlertDialogTitle
             className="sm:text-left
-              md:text-[24px] text-[#0C0E16] pb-3 font-bold
+              md:text-[24px] text-[#0C0E16] dark:text-white pb-3 font-bold
               max-md:text-[20px]
             "
           >
             Confirm Deletion
           </AlertDialogTitle>
 
-          <AlertDialogDescription className="sm:w-[263px] text-[#888EB0] max-md:text-[14px] md:w-[384px]">
+          <AlertDialogDescription className="sm:w-[263px] text-[#888EB0] dark:text-white max-md:text-[14px] md:w-[384px]">
             Are you sure you want to delete invoice #XM9141? This action cannot
             be undone.
           </AlertDialogDescription>
@@ -77,9 +77,9 @@ export function AlertDialogDemo() {
         >
           <AlertDialogCancel
             className="
-              bg-[#F9FAFE] hover:bg-[#F9FAFE]/50 text-[#7E88C3]
+              bg-[#F9FAFE] hover:bg-[#F9FAFE]/50 text-[#7E88C3] dark:text-white
               rounded-full font-bold text-[15px] h-12
-              max-md:w-full sm:w-[91px]
+              max-md:w-full sm:w-[91px] cursor-pointer
             "
           >
             Cancel
@@ -88,9 +88,9 @@ export function AlertDialogDemo() {
           <AlertDialogAction
             onClick={handleDelete}
             className="
-              bg-[#EC5757] hover:bg-[#EC5757]/50 
+              bg-[#EC5757] dark:text-white hover:bg-[#EC5757]/50 
               text-[15px] w-[89px] rounded-full py-[18px] px-6 font-bold h-12
-              max-md:w-full sm:w-[81px]
+              max-md:w-full sm:w-[81px] cursor-pointer
             "
           >
             Delete
