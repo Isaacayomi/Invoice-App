@@ -25,8 +25,8 @@ export function handleDownloadPdf(invoice: SingleInvoiceType) {
   const tableRows = invoice.items.map((item) => [
     item.name,
     item.quantity.toString(),
-    `EUR ${item.price}`,
-    `EUR ${item.price * item.quantity}`,
+    `£ ${item.price}`,
+    `£ ${item.price * item.quantity}`,
   ]);
 
   autoTable(doc, {
@@ -45,7 +45,7 @@ export function handleDownloadPdf(invoice: SingleInvoiceType) {
   );
 
   doc.setFont("bold");
-  doc.text(`Grand Total: EUR ${grandTotal}`, 160, finalY, {
+  doc.text(`Grand Total: £ ${grandTotal}`, 160, finalY, {
     align: "right",
   });
 

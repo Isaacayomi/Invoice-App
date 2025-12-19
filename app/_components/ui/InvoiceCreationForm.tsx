@@ -11,6 +11,7 @@ import { FormValues, SingleInvoiceType } from "@/app/types";
 import { useEffect } from "react";
 import { createInvoiceFromForm } from "@/app/utils/invoice";
 import toast from "react-hot-toast";
+import { useFieldArray } from "react-hook-form";
 
 function InvoiceCreationForm() {
   const { open, setOpen, invoices, currentInvoiceId, addInvoice } =
@@ -20,10 +21,19 @@ function InvoiceCreationForm() {
     register,
     handleSubmit,
     watch,
+    control,
     formState: { errors },
-    setValue,
     reset,
-  } = useForm<FormValues>();
+  } = useForm<FormValues>({
+    defaultValues: {
+      items: [{ name: "", quantity: 1, price: 0 }],
+    },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "items",
+  });
 
   function onSubmit(data: FormValues) {
     const newInvoice = createInvoiceFromForm(data, "pending");
@@ -42,14 +52,6 @@ function InvoiceCreationForm() {
     });
     reset();
   }
-
-  const quantity = watch("quantity") || 0;
-  const price = watch("price") || 0;
-  const total = Number(quantity) * Number(price);
-
-  useEffect(() => {
-    setValue("total", Number(quantity) * Number(price));
-  }, [quantity, price, setValue]);
 
   const pathName = usePathname();
   const mode = pathName === "/" ? "New Invoice" : "Edit";
@@ -227,7 +229,14 @@ function InvoiceCreationForm() {
             error={errors.description?.message}
           />
 
-          <ItemList register={register} errors={errors} total={total} />
+          <ItemList
+            register={register}
+            errors={errors}
+            fields={fields}
+            append={append}
+            remove={remove}
+            watch={watch}
+          />
 
           <div className="flex items-center justify-between pt-[30px] pb-[22px]">
             <Button

@@ -1,7 +1,11 @@
 import {
+  FieldArrayWithId,
   FieldErrors,
+  UseFieldArrayAppend,
+  UseFieldArrayRemove,
   UseFormRegister,
   UseFormRegisterReturn,
+  UseFormWatch,
 } from "react-hook-form";
 
 export type AddressType = {
@@ -104,23 +108,29 @@ export type FormValues = {
   city: string;
   code: string;
   country: string;
+
   clientName: string;
   clientMail: string;
   clientAddress: string;
   clientCity: string;
   clientCode: string;
-  description: string;
   clientCountry: string;
-  itemName: string;
-  quantity: number;
-  price: number;
-  total: number;
-  paymentTerms: number;
-  status: string;
+
+  description: string;
+  paymentTerms: string;
+
+  items: {
+    name: string;
+    quantity: number;
+    price: number;
+  }[];
 };
 
 export type ItemListProps = {
   register: UseFormRegister<FormValues>;
   errors: FieldErrors<FormValues>;
-  total: number;
+  watch: UseFormWatch<FormValues>;
+  fields: FieldArrayWithId<FormValues, "items", "id">[];
+  append: UseFieldArrayAppend<FormValues, "items">;
+  remove: UseFieldArrayRemove;
 };

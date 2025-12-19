@@ -10,7 +10,16 @@ export function createInvoiceFromForm(
     .toISOString()
     .split("T")[0];
 
-  const total = Number(data.quantity) * Number(data.price);
+  // map items from the form
+  const items = data.items.map((item) => ({
+    name: item.name,
+    quantity: Number(item.quantity),
+    price: Number(item.price),
+    total: Number(item.quantity) * Number(item.price),
+  }));
+
+  // calculate total of all items
+  const total = items.reduce((acc, item) => acc + item.total, 0);
 
   return {
     id: crypto.randomUUID().slice(0, 6).toUpperCase(),
@@ -32,14 +41,7 @@ export function createInvoiceFromForm(
       postCode: data.clientCode,
       country: data.clientCountry,
     },
-    items: [
-      {
-        name: data.itemName,
-        quantity: Number(data.quantity),
-        price: Number(data.price),
-        total,
-      },
-    ],
+    items,
     total,
   };
 }

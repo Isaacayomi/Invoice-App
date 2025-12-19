@@ -10,7 +10,6 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
   return (
     <>
       <div key={total}>
-        {/* Mobile invoice card */}
         <div className="mb-4 pb-[22px] px-6 bg-white dark:bg-[#1E2139] rounded-xl dark:text-[#DFE3FA] md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]">
           <Link href={`/view-invoice/${id}`}>
             <p className="flex items-center dark:text-[#DFE3FA] justify-between pb-6 pt-[25px]">
@@ -31,14 +30,7 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
                   Due {paymentDue}
                 </p>
                 <p className="text-[#0C0E16] dark:text-[#DFE3FA] text-[15px] font-bold">
-                  £{" "}
-                  {total
-                    .toFixed(2)
-                    .split(".")
-                    .map((part, index) =>
-                      index === 0 ? part.padStart(4, "0") : part
-                    )
-                    .join(".")}
+                  £ {total}
                 </p>
               </div>
 
@@ -65,14 +57,7 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
             {clientName}
           </p>
           <p className="text-[#0C0E16] dark:text-[#DFE3FA] text-[15px] font-bold pr-10">
-            £{" "}
-            {total
-              .toFixed(2)
-              .split(".")
-              .map((part, index) =>
-                index === 0 ? part.padStart(4, "0") : part
-              )
-              .join(".")}
+            £ {total}
           </p>
           {children}
           <div>
