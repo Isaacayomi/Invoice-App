@@ -42,6 +42,8 @@ export type InvoiceContextType = {
   invoices: SingleInvoiceType[];
   setInvoices: React.Dispatch<React.SetStateAction<SingleInvoiceType[]>>;
   addInvoice: (invoice: SingleInvoiceType) => void;
+  numItemList: number;
+  setNumItemList: (num: number) => void;
 };
 
 export type ProviderProps = {

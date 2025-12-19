@@ -4,6 +4,8 @@ import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import Button from "./Button";
 import { AlertDialogDemo } from "./DeleteModal";
 import toast from "react-hot-toast";
+import { FaDownload } from "react-icons/fa";
+import { handleDownloadPdf } from "@/app/utils/generateInvoicePdf";
 
 function Actions() {
   const invoiceContext = useInvoiceContext();
@@ -49,6 +51,19 @@ function Actions() {
           text="font-bold text-[15px] text-white w-[149px] text-center cursor-pointer"
         >
           Mark as Paid
+        </Button>
+      )}
+
+      {invoice.status === "paid" && (
+        <Button
+          onClick={() => handleDownloadPdf(invoice)}
+          // onClick={handleDownload}
+          backgroundColor="dark:bg-[#F9FAFE] bg-[#1E2139] hover:bg-[#F9FAFE]/50 dark:hover:bg-[#252945]"
+          padding="py-[18px] px-[27px]"
+          text="font-bold text-[15px] dark:text-[#7E88C3] text-white w-[149px] text-center cursor-pointer flex items-center justify-center gap-2"
+        >
+          <FaDownload />
+          Download
         </Button>
       )}
     </div>
