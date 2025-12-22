@@ -23,6 +23,12 @@ export type ItemsType = {
 };
 
 export type SingleInvoiceType = {
+  address: string;
+  city: string;
+  country: string;
+  clientCity: string;
+  clientCode: string;
+  clientCountry: string;
   clientName: string;
   status: string;
   id: string;
@@ -34,6 +40,7 @@ export type SingleInvoiceType = {
   senderAddress: AddressType;
   clientAddress: AddressType;
   items: ItemsType[];
+  paymentTerms: string;
 };
 
 export type InvoiceContextType = {
@@ -48,6 +55,7 @@ export type InvoiceContextType = {
   addInvoice: (invoice: SingleInvoiceType) => void;
   numItemList: number;
   setNumItemList: (num: number) => void;
+  updateInvoice: (invoice: SingleInvoiceType) => void;
 };
 
 export type ProviderProps = {

@@ -1,7 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useFieldArray } from "react-hook-form";
 import Button from "./Button";
 import { Calendar28 } from "./CustomDateInput";
 import Input from "./Input";
@@ -11,11 +10,16 @@ import { FormValues, SingleInvoiceType } from "@/app/types";
 import { useEffect } from "react";
 import { createInvoiceFromForm } from "@/app/utils/invoice";
 import toast from "react-hot-toast";
-import { useFieldArray } from "react-hook-form";
 
 function InvoiceCreationForm() {
-  const { open, setOpen, invoices, currentInvoiceId, addInvoice } =
-    useInvoiceContext();
+  const {
+    open,
+    setOpen,
+    invoices,
+    currentInvoiceId,
+    addInvoice,
+    updateInvoice,
+  } = useInvoiceContext();
 
   const {
     register,
@@ -27,6 +31,18 @@ function InvoiceCreationForm() {
   } = useForm<FormValues>({
     defaultValues: {
       items: [{ name: "", quantity: 1, price: 0 }],
+      address: "",
+      city: "",
+      code: "",
+      country: "",
+      clientName: "",
+      clientMail: "",
+      clientAddress: "",
+      clientCity: "",
+      clientCode: "",
+      clientCountry: "",
+      description: "",
+      paymentTerms: "1",
     },
   });
 
@@ -35,31 +51,75 @@ function InvoiceCreationForm() {
     name: "items",
   });
 
+  const invoice: SingleInvoiceType | undefined = currentInvoiceId
+    ? invoices.find((inv) => inv.id === currentInvoiceId)
+    : undefined;
+
+  const mode = currentInvoiceId ? "Edit" : "New Invoice";
+
+  // Prefill form when editing
+  useEffect(() => {
+    if (!invoice) return;
+
+    reset({
+      // Sender address
+      address: invoice.senderAddress.street,
+      city: invoice.senderAddress.city,
+      code: invoice.senderAddress.postCode,
+      country: invoice.senderAddress.country,
+
+      // Client info
+      clientName: invoice.clientName,
+      clientMail: invoice.clientEmail,
+      clientAddress: invoice.clientAddress.street,
+      clientCity: invoice.clientAddress.city,
+      clientCode: invoice.clientAddress.postCode,
+      clientCountry: invoice.clientAddress.country,
+
+      // Invoice info
+      description: invoice.description,
+      paymentTerms: invoice.paymentTerms ?? "1",
+
+      // Items
+      items: invoice.items.length
+        ? invoice.items.map((item) => ({
+            name: item.name,
+            quantity: item.quantity,
+            price: item.price,
+          }))
+        : [{ name: "", quantity: 1, price: 0 }],
+    });
+  }, [invoice, reset]);
+
   function onSubmit(data: FormValues) {
     const newInvoice = createInvoiceFromForm(data, "pending");
-    addInvoice(newInvoice);
+
+    if (mode === "Edit" && currentInvoiceId) {
+      updateInvoice({ ...newInvoice, id: currentInvoiceId });
+      toast.success("Invoice updated successfully");
+    } else {
+      addInvoice(newInvoice);
+      toast.success("Invoice successfully sent");
+    }
+
     setOpen(false);
-    toast.success("Invoice successfully sent");
     reset();
   }
 
   function onSubmitDraft(data: FormValues) {
     const newInvoice = createInvoiceFromForm(data, "draft");
-    addInvoice(newInvoice);
+
+    if (mode === "Edit" && currentInvoiceId) {
+      updateInvoice({ ...newInvoice, id: currentInvoiceId });
+      toast("Draft updated", { icon: "💾" });
+    } else {
+      addInvoice(newInvoice);
+      toast("Invoice saved as draft", { icon: "💾" });
+    }
+
     setOpen(false);
-    toast("Invoice Saved as Draft", {
-      icon: "💾",
-    });
     reset();
   }
-
-  const pathName = usePathname();
-  const mode = pathName === "/" ? "New Invoice" : "Edit";
-
-  const invoice: SingleInvoiceType | undefined =
-    mode !== "New Invoice" && currentInvoiceId
-      ? invoices.find((inv) => inv.id === currentInvoiceId)
-      : undefined;
 
   if (!open) return null;
 
@@ -69,7 +129,7 @@ function InvoiceCreationForm() {
         <div className="flex items-center justify-between pb-[22px]">
           <p className="font-bold text-[24px] text-[#0C0E16] dark:text-white">
             {mode}
-            {mode !== "New Invoice" && invoice && (
+            {mode === "Edit" && invoice && (
               <span className="text-[#7E88C3]"> #{invoice.id}</span>
             )}
           </p>
@@ -240,9 +300,7 @@ function InvoiceCreationForm() {
 
           <div className="flex items-center justify-between pt-[30px] pb-[22px]">
             <Button
-              onClick={() => {
-                setOpen(false);
-              }}
+              onClick={() => setOpen(false)}
               backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"
               padding="py-[18px] px-[27px]"
               text="font-bold text-[15px] text-[#7E88C3] w-[96px] text-center cursor-pointer"

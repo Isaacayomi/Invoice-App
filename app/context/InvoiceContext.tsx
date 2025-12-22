@@ -18,6 +18,12 @@ export function InvoiceProvider({ children }: ProviderProps) {
     setInvoices((prev) => [...prev, invoice]);
   }
 
+  function updateInvoice(updatedInvoice: SingleInvoiceType) {
+    setInvoices((prev) =>
+      prev.map((inv) => (inv.id === updatedInvoice.id ? updatedInvoice : inv))
+    );
+  }
+
   return (
     <InvoiceContext.Provider
       value={{
@@ -30,6 +36,7 @@ export function InvoiceProvider({ children }: ProviderProps) {
         invoices,
         setInvoices,
         addInvoice,
+        updateInvoice,
         numItemList,
         setNumItemList,
       }}
