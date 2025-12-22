@@ -57,38 +57,54 @@ function InvoiceCreationForm() {
 
   const mode = currentInvoiceId ? "Edit" : "New Invoice";
 
-  // Prefill form when editing
   useEffect(() => {
-    if (!invoice) return;
+    if (invoice) {
+      // Prefill form for editing
+      reset({
+        address: invoice.senderAddress.street,
+        city: invoice.senderAddress.city,
+        code: invoice.senderAddress.postCode,
+        country: invoice.senderAddress.country,
 
-    reset({
-      // Sender address
-      address: invoice.senderAddress.street,
-      city: invoice.senderAddress.city,
-      code: invoice.senderAddress.postCode,
-      country: invoice.senderAddress.country,
+        clientName: invoice.clientName,
+        clientMail: invoice.clientEmail,
+        clientAddress: invoice.clientAddress.street,
+        clientCity: invoice.clientAddress.city,
+        clientCode: invoice.clientAddress.postCode,
+        clientCountry: invoice.clientAddress.country,
 
-      // Client info
-      clientName: invoice.clientName,
-      clientMail: invoice.clientEmail,
-      clientAddress: invoice.clientAddress.street,
-      clientCity: invoice.clientAddress.city,
-      clientCode: invoice.clientAddress.postCode,
-      clientCountry: invoice.clientAddress.country,
+        description: invoice.description,
+        paymentTerms: invoice.paymentTerms ?? "1",
 
-      // Invoice info
-      description: invoice.description,
-      paymentTerms: invoice.paymentTerms ?? "1",
+        items: invoice.items.length
+          ? invoice.items.map((item) => ({
+              name: item.name,
+              quantity: item.quantity,
+              price: item.price,
+            }))
+          : [{ name: "", quantity: 1, price: 0 }],
+      });
+    } else {
+      // Reset for new invoice
+      reset({
+        address: "",
+        city: "",
+        code: "",
+        country: "",
 
-      // Items
-      items: invoice.items.length
-        ? invoice.items.map((item) => ({
-            name: item.name,
-            quantity: item.quantity,
-            price: item.price,
-          }))
-        : [{ name: "", quantity: 1, price: 0 }],
-    });
+        clientName: "",
+        clientMail: "",
+        clientAddress: "",
+        clientCity: "",
+        clientCode: "",
+        clientCountry: "",
+
+        description: "",
+        paymentTerms: "1",
+
+        items: [{ name: "", quantity: 1, price: 0 }],
+      });
+    }
   }, [invoice, reset]);
 
   function onSubmit(data: FormValues) {

@@ -9,7 +9,8 @@ import { useInvoiceContext } from "../context/useInvoiceContext";
 import NotFound from "../not-found";
 
 function FilterHeader() {
-  const { invoices, setOpen, toggleTheme } = useInvoiceContext();
+  const { invoices, setOpen, toggleTheme, setCurrentInvoiceId } =
+    useInvoiceContext();
   const pathName = usePathname();
   const router = useRouter();
 
@@ -57,7 +58,12 @@ function FilterHeader() {
               <FiChevronDown className="text-[#7C5DFA] text-2xl" />
             </div>
 
-            <div onClick={() => setOpen((open) => !open)}>
+            <div
+              onClick={() => {
+                setCurrentInvoiceId(null);
+                setOpen(true);
+              }}
+            >
               <Button backgroundColor="bg-[#7C5DFA] hover:bg-[#9277FF]">
                 <div className="rounded-full p-[11.02px] bg-white cursor-pointer">
                   <Image
