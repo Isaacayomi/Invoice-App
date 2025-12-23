@@ -42,7 +42,7 @@ function FilterHeader() {
             </span>
 
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] md:hidden">
-              {invoices.length === 0
+              {filteredInvoices.length === 0
                 ? "No Invoice"
                 : `${filteredInvoices.length} Invoices`}
             </span>
@@ -51,7 +51,7 @@ function FilterHeader() {
               There are{" "}
               {filteredInvoices.length === 0
                 ? "no invoices"
-                : `${invoices.length} Invoices`}
+                : `${filteredInvoices.length} Invoices`}
             </span>
           </p>
 
