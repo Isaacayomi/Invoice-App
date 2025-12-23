@@ -67,12 +67,6 @@ export type ProviderProps = {
   children: React.ReactNode;
 };
 
-export type InvoiceParams = {
-  params: {
-    id: string;
-  };
-};
-
 export type InfoProp = {
   id: string;
 };
