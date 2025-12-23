@@ -29,6 +29,7 @@ export function createInvoiceFromForm(
     description: data.description,
     paymentDue,
     createdAt: createdAt.toISOString().split("T")[0],
+    paymentTerms: data.paymentTerms,
     senderAddress: {
       street: data.address,
       city: data.city,

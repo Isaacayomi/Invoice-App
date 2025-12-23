@@ -6,6 +6,7 @@ import { AlertDialogDemo } from "./DeleteModal";
 import toast from "react-hot-toast";
 import { FaDownload } from "react-icons/fa";
 import { handleDownloadPdf } from "@/app/utils/generateInvoicePdf";
+import { InvoiceStatus } from "@/app/types";
 
 function Actions() {
   const invoiceContext = useInvoiceContext();
@@ -23,8 +24,11 @@ function Actions() {
     if (!invoice) return;
 
     const updatedInvoices = invoices.map((inv) =>
-      inv.id === currentInvoiceId ? { ...inv, status: "paid" } : inv
+      inv.id === currentInvoiceId
+        ? { ...inv, status: "paid" as InvoiceStatus }
+        : inv
     );
+
     setInvoices(updatedInvoices);
     toast.success("Invoice Marked as Paid");
   }

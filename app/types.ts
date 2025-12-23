@@ -23,24 +23,22 @@ export type ItemsType = {
 };
 
 export type SingleInvoiceType = {
-  address: string;
-  city: string;
-  country: string;
-  clientCity: string;
-  clientCode: string;
-  clientCountry: string;
-  clientName: string;
-  status: string;
   id: string;
+  status: InvoiceStatus;
   description: string;
-  total: number;
-  paymentDue: string;
-  createdAt: string;
+
+  clientName: string;
   clientEmail: string;
+
+  createdAt: string;
+  paymentDue: string;
+  paymentTerms: string;
+
   senderAddress: AddressType;
   clientAddress: AddressType;
+
   items: ItemsType[];
-  paymentTerms: string;
+  total: number;
 };
 
 export type InvoiceContextType = {
@@ -62,6 +60,8 @@ export type InvoiceContextType = {
   setSelectedStatuses: React.Dispatch<React.SetStateAction<string[]>>;
   filteredInvoices: SingleInvoiceType[];
 };
+
+export type InvoiceStatus = "draft" | "pending" | "paid";
 
 export type ProviderProps = {
   children: React.ReactNode;
