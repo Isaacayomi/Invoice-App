@@ -37,7 +37,9 @@ export function handleDownloadPdf(invoice: SingleInvoiceType) {
     headStyles: { fillColor: [124, 93, 250] },
   });
 
-  const finalY = ((doc as any).lastAutoTable?.finalY ?? y) + 10;
+  const lastAutoTable = (doc as jsPDF & { lastAutoTable?: { finalY: number } })
+    .lastAutoTable;
+  const finalY = (lastAutoTable?.finalY ?? y) + 10;
 
   const grandTotal = invoice.items.reduce(
     (acc, i) => acc + i.price * i.quantity,
