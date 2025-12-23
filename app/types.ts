@@ -56,6 +56,8 @@ export type InvoiceContextType = {
   numItemList: number;
   setNumItemList: (num: number) => void;
   updateInvoice: (invoice: SingleInvoiceType) => void;
+  openFilter: boolean;
+  setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
 };
 
 export type ProviderProps = {

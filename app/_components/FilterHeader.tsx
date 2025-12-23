@@ -7,10 +7,17 @@ import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useInvoiceContext } from "../context/useInvoiceContext";
 import NotFound from "../not-found";
+import FilterCard from "./FilterCard";
 
 function FilterHeader() {
-  const { invoices, setOpen, toggleTheme, setCurrentInvoiceId } =
-    useInvoiceContext();
+  const {
+    invoices,
+    setOpen,
+    toggleTheme,
+    setCurrentInvoiceId,
+    openFilter,
+    setOpenFilter,
+  } = useInvoiceContext();
   const pathName = usePathname();
   const router = useRouter();
 
@@ -47,16 +54,25 @@ function FilterHeader() {
             </span>
           </p>
 
-          <div className="flex items-center gap-[18.94px]">
-            <div className="flex items-center gap-3 md:cursor-pointer">
+          <div className="flex items-center gap-[18.94px] relative">
+            <div
+              onClick={() => setOpenFilter(!openFilter)}
+              className="flex items-center gap-3 md:cursor-pointer"
+            >
               <p className="text-[15px] font-bold text-[#0C0E16] dark:text-white md:hidden">
                 Filter
               </p>
-              <p className="text-[15px] font-bold text-[#0C0E16] dark:text-white hidden md:block">
+              <p className="text-[15px] font-bold text-[#0C0E16] dark:text-white hidden md:block ">
                 Filter by status
               </p>
-              <FiChevronDown className="text-[#7C5DFA] text-2xl" />
+              <FiChevronDown
+                className={` ${
+                  openFilter ? "rotate-180" : ""
+                } text-[#7C5DFA] text-2xl`}
+              />
             </div>
+
+            <FilterCard />
 
             <div
               onClick={() => {

@@ -13,6 +13,7 @@ export function InvoiceProvider({ children }: ProviderProps) {
   const [currentInvoiceId, setCurrentInvoiceId] = useState<string | null>(null);
 
   const [invoices, setInvoices] = useState<SingleInvoiceType[]>(data);
+  const [openFilter, setOpenFilter] = useState(false);
 
   function addInvoice(invoice: SingleInvoiceType) {
     setInvoices((prev) => [...prev, invoice]);
@@ -39,6 +40,8 @@ export function InvoiceProvider({ children }: ProviderProps) {
         updateInvoice,
         numItemList,
         setNumItemList,
+        openFilter,
+        setOpenFilter,
       }}
     >
       {children}
