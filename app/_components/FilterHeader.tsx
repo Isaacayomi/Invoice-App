@@ -17,6 +17,7 @@ function FilterHeader() {
     setCurrentInvoiceId,
     openFilter,
     setOpenFilter,
+    filteredInvoices,
   } = useInvoiceContext();
   const pathName = usePathname();
   const router = useRouter();
@@ -43,12 +44,12 @@ function FilterHeader() {
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] md:hidden">
               {invoices.length === 0
                 ? "No Invoice"
-                : `${invoices.length} Invoices`}
+                : `${filteredInvoices.length} Invoices`}
             </span>
 
             <span className="text-[13px] font-medium text-[#888EB0] dark:text-[#DFE3FA] hidden md:block">
               There are{" "}
-              {invoices.length === 0
+              {filteredInvoices.length === 0
                 ? "no invoices"
                 : `${invoices.length} Invoices`}
             </span>

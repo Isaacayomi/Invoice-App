@@ -26,6 +26,13 @@ export function InvoiceProvider({ children }: ProviderProps) {
     );
   }
 
+  const filteredInvoices =
+    selectedStatuses.length === 0
+      ? invoices
+      : invoices.filter((invoice) =>
+          selectedStatuses.includes(invoice.status.toLowerCase())
+        );
+
   return (
     <InvoiceContext.Provider
       value={{
@@ -45,6 +52,7 @@ export function InvoiceProvider({ children }: ProviderProps) {
         setOpenFilter,
         selectedStatuses,
         setSelectedStatuses,
+        filteredInvoices,
       }}
     >
       {children}

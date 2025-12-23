@@ -7,11 +7,8 @@ import Draft from "./Draft";
 import Paid from "./Paid";
 
 function InvoiceLabel() {
-  const { invoices, selectedStatuses } = useInvoiceContext();
-  const filteredInvoices =
-    selectedStatuses.length === 0
-      ? invoices
-      : invoices.filter((invoice) => selectedStatuses.includes(invoice.status));
+  const { invoices, selectedStatuses, filteredInvoices } = useInvoiceContext();
+
   return (
     <>
       {filteredInvoices.map((invoice) => (

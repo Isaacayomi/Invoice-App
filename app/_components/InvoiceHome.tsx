@@ -6,21 +6,21 @@ import InvoiceCreation from "./ui/InvoiceCreationForm";
 import InvoiceLabel from "./ui/InvoiceLabel";
 
 function InvoiceHome() {
-  const { invoices } = useInvoiceContext();
+  const { filteredInvoices } = useInvoiceContext();
 
   return (
     <>
-      {invoices.length === 0 ? (
-        <>
+      {filteredInvoices.length === 0 ? (
+        <div className="h-screen">
           <IllustrationEmpty />
           <InvoiceCreation />
-        </>
+        </div>
       ) : (
-        <>
+        <div className="h-screen">
           <InvoiceLabel />
 
           <InvoiceCreation />
-        </>
+        </div>
       )}
     </>
   );
