@@ -7,6 +7,7 @@ import InvoiceLabel from "./ui/InvoiceLabel";
 
 function InvoiceHome() {
   const { invoices } = useInvoiceContext();
+
   return (
     <>
       {invoices.length === 0 ? (

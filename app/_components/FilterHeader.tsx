@@ -67,7 +67,7 @@ function FilterHeader() {
               </p>
               <FiChevronDown
                 className={` ${
-                  openFilter ? "rotate-180" : ""
+                  openFilter && "rotate-180"
                 } text-[#7C5DFA] text-2xl`}
               />
             </div>

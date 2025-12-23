@@ -58,6 +58,8 @@ export type InvoiceContextType = {
   updateInvoice: (invoice: SingleInvoiceType) => void;
   openFilter: boolean;
   setOpenFilter: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedStatuses: string[];
+  setSelectedStatuses: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
 export type ProviderProps = {
