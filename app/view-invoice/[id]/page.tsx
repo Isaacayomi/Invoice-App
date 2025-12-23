@@ -1,14 +1,10 @@
 import DisplayInvoice from "@/app/_components/DisplayInvoice";
-// import { InvoiceParams } from "@/app/types";
 
-type PageProps = {
-  params: {
-    id: string;
-  };
-};
-
-export default function Page({ params }: PageProps) {
-  const { id } = params;
-  console.log(id);
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
   return <DisplayInvoice id={id} />;
 }

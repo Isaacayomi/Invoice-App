@@ -7,7 +7,7 @@ import Draft from "./Draft";
 import Paid from "./Paid";
 
 function InvoiceLabel() {
-  const { invoices, filteredInvoices } = useInvoiceContext();
+  const { filteredInvoices } = useInvoiceContext();
 
   return (
     <>
