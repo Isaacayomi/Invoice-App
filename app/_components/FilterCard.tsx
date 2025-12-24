@@ -18,7 +18,7 @@ function FilterCard() {
       {openFilter && (
         <div className="absolute mt-40 z-999 -left-15 dark:bg-[#252945] bg-[#DFE3FA] rounded-md max-w-48 w-full p-6 shadow-[0_20px_40px_rgba(0,0,0,0.15)]">
           {status.map((stat) => (
-            <div key={stat} className="flex items-center gap-[13px]">
+            <div key={stat} className="flex items-center gap-3.25">
               <input
                 type="checkbox"
                 checked={selectedStatuses.includes(stat)}

@@ -36,7 +36,7 @@ function FilterHeader() {
     <div className={`${toggleTheme ? "dark" : ""}`}>
       {!isViewingInvoice ? (
         <div className="flex items-center justify-between mb-8">
-          <p className="flex justify-center flex-col gap-[3px]">
+          <p className="flex justify-center flex-col gap-0.75">
             <span className="text-[24px] font-bold text-[#0C0E16] dark:text-white md:text-[36px]">
               Invoices
             </span>
@@ -102,7 +102,7 @@ function FilterHeader() {
         </div>
       ) : (
         <div
-          className="flex items-center gap-[23.66px] mb-[31px] md:cursor-pointer"
+          className="flex items-center gap-[23.66px] mb-7.75 md:cursor-pointer"
           onClick={() => router.back()}
         >
           <Image

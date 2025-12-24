@@ -20,7 +20,7 @@ function InvoiceTotal() {
 
   return (
     <>
-      <div className="bg-[#F9FAFE] dark:bg-[#252945] text-[15px] px-6 py-[25px] rounded-lg mb-4 md:hidden">
+      <div className="bg-[#F9FAFE] dark:bg-[#252945] text-[15px] px-6 py-6.25 rounded-lg mb-4 md:hidden">
         {items.map(({ name, quantity, price, total }: ItemsType) => (
           <div key={name} className="flex items-center justify-between pb-6">
             <p className="flex flex-col gap-2">

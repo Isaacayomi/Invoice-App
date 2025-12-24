@@ -12,8 +12,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import Button from "./Button";
-import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import toast from "react-hot-toast";
+import { useInvoiceContext } from "@/app/context/useInvoiceContext";
 import { useRouter } from "next/navigation";
 
 export function AlertDialogDemo() {
@@ -47,8 +47,8 @@ export function AlertDialogDemo() {
       </AlertDialogTrigger>
 
       <AlertDialogContent
-        className=" max-w-[400px] w-full mx-auto md:w-[480px]
-          px-12 pt-[51px] pb-12
+        className=" max-w-100 w-full mx-auto md:w-120
+          px-12 pt-12.75 pb-12
           max-md:px-6 max-md:pt-6 max-md:pb-6 dark:bg-[#141625] dark:border-none
         "
       >
@@ -62,7 +62,7 @@ export function AlertDialogDemo() {
             Confirm Deletion
           </AlertDialogTitle>
 
-          <AlertDialogDescription className="sm:w-[263px] text-[#888EB0] dark:text-white max-md:text-[14px] md:w-[384px]">
+          <AlertDialogDescription className="sm:w-65.75 text-[#888EB0] dark:text-white max-md:text-[14px] md:w-[384px]">
             Are you sure you want to delete invoice #XM9141? This action cannot
             be undone.
           </AlertDialogDescription>
@@ -77,7 +77,7 @@ export function AlertDialogDemo() {
             className="
               bg-[#F9FAFE] hover:bg-[#F9FAFE]/50 text-[#7E88C3] dark:text-white
               rounded-full font-bold text-[15px] h-12
-              max-md:w-full sm:w-[91px] cursor-pointer
+              max-md:w-full sm:w-22.75 cursor-pointer
             "
           >
             Cancel
@@ -86,9 +86,9 @@ export function AlertDialogDemo() {
           <AlertDialogAction
             onClick={handleDelete}
             className="
-              bg-[#EC5757] dark:text-white hover:bg-[#EC5757]/50 
-              text-[15px] w-[89px] rounded-full py-[18px] px-6 font-bold h-12
-              max-md:w-full sm:w-[81px] cursor-pointer
+              bg-[#EC5757] dark:text-white hover:bg-[#EC5757]/50
+              text-[15px] w-22.25 rounded-full py-4.5 px-6 font-bold h-12
+              max-md:w-full sm:w-22.25 cursor-pointer
             "
           >
             Delete

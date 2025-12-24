@@ -41,7 +41,7 @@ export function Calendar28() {
   const [value, setValue] = React.useState(formatDate(date));
 
   return (
-    <div className="flex flex-col gap-3 pb-[25px]">
+    <div className="flex flex-col gap-3 pb-6.25">
       <Label htmlFor="date" className="px-1 text-[#7E88C3] dark:text-[#DFE3FA]">
         Invoice Date
       </Label>

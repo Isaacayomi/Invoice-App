@@ -140,9 +140,9 @@ function InvoiceCreationForm() {
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-[72px] md:pt-[72px] lg:pt-0 lg:left-25 scrollbar-y ">
-      <div className="bg-white dark:bg-[#141625] w-full md:max-w-[616px] h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14 overflow-x-hidden">
-        <div className="flex items-center justify-between pb-[22px]">
+    <div className="fixed inset-0 z-50 flex justify-center md:justify-start items-start pt-18 md:pt-18 lg:pt-0 lg:left-25 scrollbar-y ">
+      <div className="bg-white dark:bg-[#141625] w-full md:max-w-154 h-full overflow-y-auto rounded-tr-xl rounded-br-xl shadow-2xl px-6 py-6 relative md:px-14 overflow-x-hidden">
+        <div className="flex items-center justify-between pb-5.5">
           <p className="font-bold text-[24px] text-[#0C0E16] dark:text-white">
             {mode}
             {mode === "Edit" && invoice && (
@@ -171,8 +171,8 @@ function InvoiceCreationForm() {
           />
 
           <div className="md:flex items-center justify-between">
-            <div className="flex items-center gap-[23px]">
-              <div className="w-[152px] ">
+            <div className="flex items-center gap-5.75">
+              <div className="w-38 ">
                 <Input
                   label="City"
                   type="text"
@@ -181,7 +181,7 @@ function InvoiceCreationForm() {
                   error={errors.city?.message}
                 />
               </div>
-              <div className="w-[152px]">
+              <div className="w-38">
                 <Input
                   className="uppercase"
                   label="Post Code"
@@ -192,7 +192,7 @@ function InvoiceCreationForm() {
                 />
               </div>
             </div>
-            <div className="md:w-[152px]">
+            <div className="md:w-38">
               <Input
                 label="Country"
                 type="text"
@@ -236,8 +236,8 @@ function InvoiceCreationForm() {
           />
 
           <div className="md:flex items-center justify-between">
-            <div className="flex items-center gap-[23px]">
-              <div className="w-[152px]">
+            <div className="flex items-center gap-5.75">
+              <div className="w-38">
                 <Input
                   label="City"
                   type="text"
@@ -248,7 +248,7 @@ function InvoiceCreationForm() {
                   error={errors.clientCity?.message}
                 />
               </div>
-              <div className="w-[152px]">
+              <div className="w-38">
                 <Input
                   className="uppercase"
                   label="Post Code"
@@ -261,7 +261,7 @@ function InvoiceCreationForm() {
                 />
               </div>
             </div>
-            <div className="md:w-[152px]">
+            <div className="md:w-38">
               <Input
                 label="Country"
                 type="text"
@@ -279,7 +279,7 @@ function InvoiceCreationForm() {
               <Calendar28 />
             </div>
             <div className="md:w-60">
-              <label className="flex flex-col pb-[25px]">
+              <label className="flex flex-col pb-6.25">
                 <span className="text-[13px] font-medium text-[#7E88C3] dark:text-[#DFE3FA] mb-2">
                   Payment Terms
                 </span>
@@ -300,7 +300,7 @@ function InvoiceCreationForm() {
             label="Project Description"
             type="text"
             placeholder="Graphic Design"
-            className="mb-[69px]"
+            className="mb-17.25"
             register={register("description", { required: "Can't be empty" })}
             error={errors.description?.message}
           />
@@ -314,7 +314,7 @@ function InvoiceCreationForm() {
             watch={watch}
           />
 
-          <div className="flex items-center justify-between pt-[30px] pb-[22px]">
+          <div className="flex items-center justify-between pt-7.5 pb-5.5">
             <Button
               onClick={() => setOpen(false)}
               backgroundColor="bg-[#F9FAFE] hover:bg-[#F9FAFE]/50"

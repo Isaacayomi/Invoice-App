@@ -10,9 +10,9 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
   return (
     <>
       <div key={total}>
-        <div className="mb-4 pb-[22px] px-6 bg-white dark:bg-[#1E2139] rounded-xl dark:text-[#DFE3FA] md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]">
+        <div className="mb-4 pb-5.5 px-6 bg-white dark:bg-[#1E2139] rounded-xl dark:text-[#DFE3FA] md:hidden shadow-[0_4px_10px_rgba(0,0,0,0.08)] hover:border border-[#7C5DFA]">
           <Link href={`/view-invoice/${id}`}>
-            <p className="flex items-center dark:text-[#DFE3FA] justify-between pb-6 pt-[25px]">
+            <p className="flex items-center dark:text-[#DFE3FA] justify-between pb-6 pt-6.25">
               <span className="text-[15px] text-[#0C0E16] dark:text-[#DFE3FA] font-bold">
                 <span className="text-[#858BB2]  text-[15px] italic tracking-[-0.25px] pr-0.5">
                   #
@@ -25,7 +25,7 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
             </p>
 
             <div className="flex items-center justify-between dark:text-[#DFE3FA]">
-              <div className="flex gap-[9px] flex-col justify-between">
+              <div className="flex gap-2.25 flex-col justify-between">
                 <p className="font-medium text-[#858BB2] dark:text-[#DFE3FA] tracking-[-0.1px] text-[13px]">
                   Due {paymentDue}
                 </p>
@@ -50,10 +50,10 @@ function InvoiceCard({ invoice, children }: InvoiceCardProp) {
             </span>
             {id}
           </p>
-          <p className="font-medium text-[#858BB2] dark:text-[#DFE3FA] tracking-[-0.1px] text-[13px] pr-[51px]">
+          <p className="font-medium text-[#858BB2] dark:text-[#DFE3FA] tracking-[-0.1px] text-[13px] pr-12.75">
             Due {paymentDue}
           </p>
-          <p className="text-[#858BB2] dark:text-[#DFE3FA] font-medium text-[13px] tracking-[-0.1px] pr-[82px]">
+          <p className="text-[#858BB2] dark:text-[#DFE3FA] font-medium text-[13px] tracking-[-0.1px] pr-20.5">
             {clientName}
           </p>
           <p className="text-[#0C0E16] dark:text-[#DFE3FA] text-[15px] font-bold pr-10">
