@@ -4,9 +4,12 @@ import { useInvoiceContext } from "../context/useInvoiceContext";
 import Image from "next/image";
 import Logo from "./Logo";
 import Avatar from "./ui/Avatar";
-import { SessionProvider } from "next-auth/react";
+import { SessionProvider, signOut } from "next-auth/react";
+import { IoIosLogOut } from "react-icons/io";
+import { usePathname } from "next/navigation";
 
 function Header() {
+  const pathName = usePathname();
   const { toggleTheme, setToggleTheme } = useInvoiceContext();
 
   return (
@@ -28,6 +31,15 @@ function Header() {
           <div className="w-px h-18 lg:rotate-90 bg-[#494E6E]"></div>
 
           <Avatar />
+          {pathName === "/signin" ? null : (
+            <>
+              <div className="w-px h-18 lg:rotate-90 bg-[#494E6E]"></div>
+
+              <IoIosLogOut
+                onClick={() => signOut({ callbackUrl: "/signin" })}
+              />
+            </>
+          )}
         </div>
       </div>
     </SessionProvider>
