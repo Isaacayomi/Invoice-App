@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useSession } from "next-auth/react";
+import Image from "next/image";
 
 export default function Avatar() {
   const { data: session } = useSession();

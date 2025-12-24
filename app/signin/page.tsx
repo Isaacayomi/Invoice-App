@@ -1,14 +1,24 @@
 "use client";
 
-import { signIn } from "next-auth/react";
+import { signIn, useSession } from "next-auth/react";
+import { useEffect } from "react";
+import { useRouter } from "next/navigation";
 
 export default function SignInPage() {
+  const { data: session } = useSession();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (session) {
+      router.push("/");
+    }
+  }, [session, router]);
+
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen">
-      <h1 className="text-2xl mb-4">Sign in</h1>
+    <div className="min-h-screen flex items-center justify-center">
       <button
-        onClick={() => signIn("google")}
-        className="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600 transition"
+        onClick={() => signIn("google", { callbackUrl: "/" })}
+        className="px-6 py-3 rounded bg-black text-white"
       >
         Sign in with Google
       </button>

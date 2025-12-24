@@ -1,6 +1,13 @@
-// import IllustrationEmpty from "./_components/ui/IllustrationEmpty";
-import InvoiceHome from "./_components/InvoiceHome";
+import { auth } from "@/app/_lib/auth";
+import { redirect } from "next/navigation";
+import InvoiceHome from "@/app/_components/InvoiceHome";
 
-export default function Page() {
+export default async function HomePage() {
+  const session = await auth();
+
+  if (!session) {
+    redirect("/signin");
+  }
+
   return <InvoiceHome />;
 }

@@ -8,4 +8,7 @@ export const { handlers, auth } = NextAuth({
       clientSecret: process.env.AUTH_GOOGLE_SECRET,
     }),
   ],
+  pages: {
+    signIn: "/signin",
+  },
 });
