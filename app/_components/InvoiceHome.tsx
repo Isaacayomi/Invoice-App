@@ -11,12 +11,12 @@ function InvoiceHome() {
   return (
     <>
       {filteredInvoices.length === 0 ? (
-        <div className="h-screen">
+        <div className="">
           <IllustrationEmpty />
           <InvoiceCreation />
         </div>
       ) : (
-        <div className="h-screen">
+        <div className="">
           <InvoiceLabel />
 
           <InvoiceCreation />

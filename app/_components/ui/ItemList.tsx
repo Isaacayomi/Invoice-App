@@ -11,7 +11,7 @@ function ItemList({
   watch,
 }: ItemListProps) {
   return (
-    <div className="pb-[29px]">
+    <div className="pb-7.25">
       <p className="font-bold text-[18px] text-[#7C5DFA] pb-6 tracking-[-0.25px]">
         Item List
       </p>
@@ -22,11 +22,8 @@ function ItemList({
         const total = quantity * price;
 
         return (
-          <div
-            key={field.id}
-            className="flex flex-col md:flex-row items-start md:items-center gap-4 mb-4"
-          >
-            <div className="w-full md:w-[214px]">
+          <div key={field.id} className="flex flex-wrap items-start gap-4 mb-4">
+            <div className="flex-1 min-w-30 md:w-53.5">
               <Input
                 label="Item Name"
                 placeholder="Banner Design"
@@ -37,7 +34,7 @@ function ItemList({
               />
             </div>
 
-            <div className="w-full md:w-16">
+            <div className="flex-1 min-w-15 md:w-16">
               <Input
                 label="Qty."
                 type="number"
@@ -49,7 +46,7 @@ function ItemList({
               />
             </div>
 
-            <div className="w-full md:w-[100px]">
+            <div className="flex-1 min-w-25 md:w-25">
               <Input
                 label="Price"
                 type="number"
@@ -61,7 +58,7 @@ function ItemList({
               />
             </div>
 
-            <div className="w-full md:w-[100px]">
+            <div className="flex-1 min-w-25 md:w-25">
               <Input
                 label="Total"
                 readOnly
@@ -84,7 +81,7 @@ function ItemList({
 
       <div
         onClick={() => append({ name: "", quantity: 1, price: 0 })}
-        className="hover:cursor-pointer flex items-center justify-center gap-2 bg-[#F9FAFE] dark:placeholder:text-white dark:bg-[#252945] dark:text-[#DFE3FA] rounded-full w-full mx-auto text-center font-bold text-[15px] text-[#7E88C3] dark:hover:bg-[#7E88C3] dark:hover:text-[#F9FAFE] hover:bg-[#7E88C3] hover:text-[#F9FAFE] py-[18px] md:max-w-[504px] mt-6"
+        className="hover:cursor-pointer flex items-center justify-center gap-2 bg-[#F9FAFE] dark:placeholder:text-white dark:bg-[#252945] dark:text-[#DFE3FA] rounded-full w-full mx-auto text-center font-bold text-[15px] text-[#7E88C3] dark:hover:bg-[#7E88C3] dark:hover:text-[#F9FAFE] hover:bg-[#7E88C3] hover:text-[#F9FAFE] py-4.5 md:max-w-126 mt-6"
       >
         <span>+</span>
         <span>Add New Item</span>

@@ -2,7 +2,7 @@ import Image from "next/image";
 
 function IllustrationEmpty() {
   return (
-    <div className="pt-25.5">
+    <div className="pt-25.5 min-h-screen">
       <Image
         src="/assets/illustration-empty.svg"
         alt="Empty invoice illustration"
