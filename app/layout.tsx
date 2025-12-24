@@ -1,3 +1,5 @@
+// app/layout.tsx
+
 import type { Metadata } from "next";
 import { League_Spartan } from "next/font/google";
 import "./globals.css";
@@ -12,6 +14,7 @@ const leagueSpartan = League_Spartan({
   variable: "--font-league-spartan",
   subsets: ["latin"],
 });
+
 export const metadata: Metadata = {
   title: "Invoice App | Manage Your Invoices Easily",
   description:
@@ -23,26 +26,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body className={`${leagueSpartan.variable} antialiased`}>
         <div className="grid lg:grid-cols-[103px_1fr] lg:h-screen z-99 bg-[#F8F8FB] dark:bg-[#0c0e16]">
           <InvoiceProvider>
             <ThemeProvider>
-              <Header />
-
-              <main className="px-6 lg:px-12 lg:mt-19.25  overflow-y-auto">
-                <div className="md:max-w-182.5 md:mx-auto w-full">
-                  <SessionProvider>
+              <SessionProvider>
+                <Header />
+                <main className="px-6 lg:px-12 lg:mt-19.25  overflow-y-auto">
+                  <div className="md:max-w-182.5 md:mx-auto w-full">
                     <Toaster position="top-center" />
                     <ConditionalFilterHeader />
                     {children}
-                  </SessionProvider>
-                </div>
-              </main>
+                  </div>
+                </main>
+              </SessionProvider>
             </ThemeProvider>
           </InvoiceProvider>
         </div>
