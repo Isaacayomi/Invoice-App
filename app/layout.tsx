@@ -33,8 +33,8 @@ export default function RootLayout({
             <ThemeProvider>
               <Header />
 
-              <main className="px-6 lg:px-12 lg:mt-[77px]  overflow-y-auto">
-                <div className="md:max-w-[730px] md:mx-auto w-full">
+              <main className="px-6 lg:px-12 lg:mt-19.25  overflow-y-auto">
+                <div className="md:max-w-182.5 md:mx-auto w-full">
                   <Toaster position="top-center" />
                   <FilterHeader />
 

@@ -26,7 +26,7 @@ function InvoiceInfo({ id }: Props) {
         <ActionsBar />
       </div>
 
-      <div className="px-6 bg-white dark:bg-[#1E2139] py-[25px] rounded-lg mb-14">
+      <div className="px-6 bg-white dark:bg-[#1E2139] py-6.25 rounded-lg mb-14">
         <InvoiceDescription />
         <InvoiceTotal />
       </div>
