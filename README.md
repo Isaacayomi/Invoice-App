@@ -1,36 +1,152 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Invoice App API
+
+## Overview
+
+This is a full-stack invoice management system built with Next.js 15 and TypeScript. It utilizes a robust backend architecture for session management, dynamic PDF orchestration, and localized state persistence.
+
+## Features
+
+- NextAuth.js: Secure OAuth 2.0 authentication handling and session management.
+- jsPDF & AutoTable: Automated generation and formatting of downloadable PDF invoices.
+- React Context API: Centralized state management for real-time invoice filtering and CRUD operations.
+- Tailwind CSS & Radix UI: A responsive, accessible interface with native dark/light mode synchronization.
 
 ## Getting Started
 
-First, run the development server:
+### Installation
+
+Follow these steps to initialize the local development environment:
 
 ```bash
+git clone https://github.com/Isaacayomi/Invoice-App.git
+cd Invoice-App
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Environment Variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The following environment variables are required to be set in a `.env.local` file for the application to function:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable             | Example Value           | Description                                     |
+| :------------------- | :---------------------- | :---------------------------------------------- |
+| `NEXTAUTH_URL`       | `http://localhost:3000` | The base URL of the deployed application.       |
+| `NEXTAUTH_SECRET`    | `63f4945d921d599f...`   | Secret key used to encrypt the NextAuth.js JWT. |
+| `AUTH_GOOGLE_ID`     | `1074144197418-d0du...` | Google Cloud Console OAuth Client ID.           |
+| `AUTH_GOOGLE_SECRET` | `GOCSPX-0iKQH48v9v...`  | Google Cloud Console OAuth Client Secret.       |
 
-## Learn More
+## API Documentation
 
-To learn more about Next.js, take a look at the following resources:
+### Base URL
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`http://localhost:3000`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Endpoints
 
-## Deploy on Vercel
+#### GET /api/auth/csrf
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Retrieves the CSRF token required for secure authentication requests.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Request**:
+Empty payload.
+
+**Response**:
+
+```json
+{
+  "csrfToken": "a1b2c3d4e5f6g7h8i9j0"
+}
+```
+
+**Errors**:
+
+- 405: Method Not Allowed
+
+#### GET /api/auth/session
+
+Returns the current active user session data.
+
+**Request**:
+Requires active session cookie.
+
+**Response**:
+
+```json
+{
+  "user": {
+    "name": "John Doe",
+    "email": "john@example.com",
+    "image": "https://lh3.googleusercontent.com/..."
+  },
+  "expires": "2025-01-01T00:00:00.000Z"
+}
+```
+
+**Errors**:
+
+- 200: Returns `null` if no session exists.
+
+#### GET /api/auth/signin/google
+
+Initiates the OAuth 2.0 flow with Google.
+
+**Request**:
+Empty payload. Redirects the client to the Google Accounts login page.
+
+**Response**:
+302 Redirect to Google OAuth URI.
+
+**Errors**:
+
+- 500: Configuration error with OAuth credentials.
+
+#### POST /api/auth/signout
+
+Invalidates the current session and clears authentication cookies.
+
+**Request**:
+
+```json
+{
+  "csrfToken": "a1b2c3d4e5f6g7h8i9j0"
+}
+```
+
+**Response**:
+
+```json
+{
+  "url": "http://localhost:3000/signin"
+}
+```
+
+**Errors**:
+
+- 403: Invalid CSRF token.
+
+## Technologies Used
+
+| Technology   | Documentation                                                 |
+| :----------- | :------------------------------------------------------------ |
+| Next.js 15   | [Link](https://nextjs.org/)                                   |
+| TypeScript   | [Link](https://www.typescriptlang.org/)                       |
+| NextAuth.js  | [Link](https://next-auth.js.org/)                             |
+| Tailwind CSS | [Link](https://tailwindcss.com/)                              |
+| Radix UI     | [Link](https://www.radix-ui.com/)                             |
+| jsPDF        | [Link](https://rawgit.com/MrRio/jsPDF/master/docs/index.html) |
+
+## Author Info
+
+**Isaac Ayomi**
+
+- GitHub: [Isaacayomi](https://github.com/Isaacayomi)
+- LinkedIn: [Isaac Ayomide](https://www.linkedin.com/in/isaac-ayomide-okunlola-3568b7275/)
+- Portfolio: [Your Portfolio Link]
+
+---
+
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
+
+[![Readme was generated by Dokugen](https://img.shields.io/badge/Readme%20was%20generated%20by-Dokugen-brightgreen)](https://www.npmjs.com/package/dokugen)
