@@ -1,8 +1,10 @@
-import { auth } from "@/_lib/auth";
-import Image from "next/image";
+"use client";
 
-export default async function Avatar() {
-  const session = await auth();
+import Image from "next/image";
+import { useSession } from "next-auth/react";
+
+export default function Avatar() {
+  const { data: session } = useSession();
   const user = session?.user;
 
   return (

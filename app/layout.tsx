@@ -1,3 +1,5 @@
+
+
 import type { Metadata } from "next";
 import { League_Spartan } from "next/font/google";
 import "./globals.css";
@@ -6,6 +8,7 @@ import FilterHeader from "./_components/FilterHeader";
 import { InvoiceProvider } from "./context/InvoiceContext";
 import ThemeProvider from "./ThemeProvider";
 import { Toaster } from "react-hot-toast";
+import { SessionProvider } from "next-auth/react";
 
 const leagueSpartan = League_Spartan({
   variable: "--font-league-spartan",
@@ -35,10 +38,12 @@ export default function RootLayout({
 
               <main className="px-6 lg:px-12 lg:mt-19.25  overflow-y-auto">
                 <div className="md:max-w-182.5 md:mx-auto w-full">
-                  <Toaster position="top-center" />
-                  <FilterHeader />
+                  <SessionProvider>
+                    <Toaster position="top-center" />
+                    <FilterHeader />
 
-                  {children}
+                    {children}
+                  </SessionProvider>
                 </div>
               </main>
             </ThemeProvider>
