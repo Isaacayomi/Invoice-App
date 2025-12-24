@@ -6,7 +6,7 @@ import Link from "next/link";
 function Logo() {
   return (
     <Link
-      href="/"
+      href="/invoices"
       aria-label="Home"
       className="focus:outline-none focus:border-0"
     >

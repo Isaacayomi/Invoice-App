@@ -5,15 +5,16 @@ import Image from "next/image";
 
 export default function Avatar() {
   const { data: session } = useSession();
-  const user = session?.user;
+
+  if (!session) return null; 
 
   return (
     <Image
-      src={user?.image || "/assets/image-avatar.jpg"}
-      alt={`Avatar of ${user?.name || "User"}`}
+      src={session.user?.image || "/assets/image-avatar.jpg"}
+      alt={session.user?.name || "Avatar"}
       width={32}
       height={32}
-      className="rounded-full lg:cursor-pointer"
+      className="rounded-full"
     />
   );
 }

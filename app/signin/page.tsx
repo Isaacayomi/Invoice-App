@@ -3,16 +3,27 @@
 import { signIn, useSession } from "next-auth/react";
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Loading from "../loading";
 
 export default function SignInPage() {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
   const router = useRouter();
 
+  // If already signed in, redirect to home
   useEffect(() => {
-    if (session) {
-      router.push("/");
+    if (status === "authenticated") {
+      // replace avoids back button going back to signin
+      router.replace("/");
     }
-  }, [session, router]);
+  }, [status, router]);
+
+  if (status === "loading" || session) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <Loading />
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center">
