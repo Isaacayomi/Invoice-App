@@ -6,7 +6,7 @@ import Button from "./ui/Button";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
 import { useInvoiceContext } from "../context/useInvoiceContext";
-import NotFound from "../not-found";
+import NotFound from "../_not-found/page";
 import FilterCard from "./FilterCard";
 
 function FilterHeader() {
