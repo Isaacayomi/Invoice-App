@@ -53,6 +53,10 @@ function ItemList({
                 register={register(`items.${index}.price`, {
                   required: "Can't be empty",
                   valueAsNumber: true,
+                  min: {
+                    value: 1,
+                    message: "Price must be greater than 0",
+                  },
                 })}
                 error={errors?.items?.[index]?.price?.message}
               />
