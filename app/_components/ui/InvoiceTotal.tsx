@@ -32,7 +32,7 @@ function InvoiceTotal() {
               </span>
             </p>
             <p className="text-[#0C0E16] dark:text-white font-bold">
-              £ {total.toLocaleString()}
+              £ {total}
             </p>
           </div>
         ))}
@@ -68,7 +68,9 @@ function InvoiceTotal() {
 
       <div className="flex items-center justify-between py-8 px-6 text-white bg-[#373B53] dark:bg-[#0C0E16] rounded-bl-lg rounded-br-lg">
         <p className="font-medium text-[13px]">Grand Total</p>
-        <p className="font-bold text-[24px]">£ {invoice.total}</p>
+        <p className="font-bold text-[24px]">
+          £ {invoice.total.toLocaleString()}
+        </p>
       </div>
     </>
   );
