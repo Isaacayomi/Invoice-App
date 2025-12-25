@@ -1,15 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 
 function Logo() {
   return (
-    <Link
-      href="/invoices"
-      aria-label="Home"
-      className="focus:outline-none focus:border-0"
-    >
+    <div aria-label="Home" className="focus:outline-none focus:border-0">
       <Image
         src="/assets/logo.png"
         alt="Logo"
@@ -26,7 +21,7 @@ function Logo() {
         // quality={100}
         className="hidden lg:block cursor-pointer"
       />
-    </Link>
+    </div>
   );
 }
 
