@@ -32,7 +32,7 @@ function InvoiceTotal() {
               </span>
             </p>
             <p className="text-[#0C0E16] dark:text-white font-bold">
-              £ {total}
+              £ {total.toLocaleString()}
             </p>
           </div>
         ))}
@@ -57,9 +57,9 @@ function InvoiceTotal() {
                   {quantity}
                 </td>
                 <td className="text-right pb-6 text-[#7E88C3] dark:text-white">
-                  £ {price}
+                  £ {price.toLocaleString()}
                 </td>
-                <td className="text-right pb-6">£ {total}</td>
+                <td className="text-right pb-6">£ {total.toLocaleString()}</td>
               </tr>
             ))}
           </tbody>
