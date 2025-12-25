@@ -10,6 +10,7 @@ import { FormValues, SingleInvoiceType } from "@/app/types";
 import { useEffect } from "react";
 import { createInvoiceFromForm } from "@/app/utils/invoice";
 import toast from "react-hot-toast";
+import Select from "../Select";
 
 function InvoiceCreationForm() {
   const {
@@ -278,22 +279,17 @@ function InvoiceCreationForm() {
             <div className="md:w-60">
               <Calendar28 />
             </div>
-            <div className="md:w-60">
-              <label className="flex flex-col pb-6.25">
-                <span className="text-[13px] font-medium text-[#7E88C3] dark:text-[#DFE3FA] mb-2">
-                  Payment Terms
-                </span>
-                <select
-                  {...register("paymentTerms")}
-                  className="dark:bg-[#252945] h-12 px-4 rounded-lg border border-[#7E88C3] outline-[#7E88C3] placeholder:text-[#7E88C3] focus:outline-[#DFE3FA] text-[15px] font-bold text-[#7E88C3] cursor-pointer"
-                >
-                  <option value="1">Net 1 Day</option>
-                  <option value="7">Net 7 Days</option>
-                  <option value="14">Net 14 Days</option>
-                  <option value="30">Net 30 Days</option>
-                </select>
-              </label>
-            </div>
+            <Select
+              label="Payment Terms"
+              register={register("paymentTerms")}
+              options={[
+                { label: "Net 1 Day", value: "1" },
+                { label: "Net 7 Days", value: "7" },
+                { label: "Net 14 Days", value: "14" },
+                { label: "Net 30 Days", value: "30" },
+              ]}
+              error={errors?.paymentTerms?.message}
+            />
           </div>
 
           <Input
