@@ -5,7 +5,6 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { FcGoogle } from "react-icons/fc";
 import Image from "next/image";
-import Loading from "@/app/loading";
 
 export default function SignInPage() {
   const { data: session, status } = useSession();
@@ -17,12 +16,11 @@ export default function SignInPage() {
     }
   }, [status, router]);
 
-  if (status === "loading" || session) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8F8FB] dark:bg-[#0c0e16]">
-        <Loading />
-      </div>
-    );
+  // Render the sign-in card immediately (it is the LCP content) instead of
+  // gating it on the client session check; authenticated users are still
+  // redirected by the effect above once the session resolves.
+  if (session) {
+    return null;
   }
 
   return (
@@ -33,6 +31,8 @@ export default function SignInPage() {
           alt="Logo"
           height={72}
           width={72}
+          priority
+          sizes="72px"
           className="w-auto mb-6"
         />
 
@@ -45,7 +45,7 @@ export default function SignInPage() {
           className="cursor-pointer flex items-center justify-center w-full gap-3 px-6 py-3 rounded-lg bg-black text-white font-semibold hover:bg-gray-900 transition"
         >
           <FcGoogle className="w-5 h-5" />
-          {session === "loading" ? "Signing in..." : "Sign in with Google"}
+          Sign in with Google
         </button>
       </div>
     </div>
