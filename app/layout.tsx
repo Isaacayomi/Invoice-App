@@ -13,6 +13,7 @@ import ConditionalFilterHeader from "./_components/ConditionalFilterHeader";
 const leagueSpartan = League_Spartan({
   variable: "--font-league-spartan",
   subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
